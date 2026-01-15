@@ -1,0 +1,1182 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Design de votre T-shirt</title>
+<script src="https://cdn.tailwindcss.com/3.4.16"></script>
+<script>tailwind.config={theme:{extend:{colors:{primary:'#FF6B00',secondary:'#4ECDC4'},borderRadius:{'none':'0px','sm':'4px',DEFAULT:'8px','md':'12px','lg':'16px','xl':'20px','2xl':'24px','3xl':'32px','full':'9999px','button':'8px'}}}}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.6.0/remixicon.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/echarts/5.5.0/echarts.min.js"></script>
+<style>
+:where([class^="ri-"])::before { content: "\f3c2"; }
+body {
+font-family: 'Montserrat', sans-serif;
+}
+.tshirt-preview {
+position: relative;
+width: 100%;
+height: 300px;
+}
+.design-overlay {
+position: absolute;
+top: 50%;
+left: 50%;
+transform: translate(-50%, -50%);
+width: 100px;
+height: 100px;
+cursor: move;
+z-index: 10;
+}
+input[type="range"]::-webkit-slider-thumb {
+-webkit-appearance: none;
+appearance: none;
+width: 20px;
+height: 20px;
+border-radius: 50%;
+background: #FF8C00;
+cursor: pointer;
+}
+.progress-step {
+position: relative;
+}
+.progress-step::after {
+content: "";
+position: absolute;
+top: 50%;
+left: 100%;
+width: 100%;
+height: 2px;
+background-color: #e5e7eb;
+transform: translateY(-50%);
+}
+.progress-step:last-child::after {
+display: none;
+}
+.progress-step.active .step-number {
+background-color: #FF8C00;
+color: white;
+}
+.progress-step.completed .step-number {
+background-color: #4ECDC4;
+color: white;
+}
+.grid-snap {
+background-size: 20px 20px;
+background-image:
+linear-gradient(to right, rgba(0,0,0,0.05) 1px, transparent 1px),
+linear-gradient(to bottom, rgba(0,0,0,0.05) 1px, transparent 1px);
+}
+.design-element {
+position: absolute;
+cursor: move;
+z-index: 10;
+}
+.element-controls {
+position: absolute;
+bottom: -30px;
+left: 50%;
+transform: translateX(-50%);
+display: flex;
+background: white;
+border-radius: 4px;
+box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+padding: 2px;
+z-index: 20;
+}
+.design-element.selected {
+outline: 2px dashed #FF8C00;
+}
+.resize-handle {
+position: absolute;
+width: 10px;
+height: 10px;
+background: white;
+border: 1px solid #FF8C00;
+border-radius: 50%;
+}
+.resize-handle.tl { top: -5px; left: -5px; cursor: nw-resize; }
+.resize-handle.tr { top: -5px; right: -5px; cursor: ne-resize; }
+.resize-handle.bl { bottom: -5px; left: -5px; cursor: sw-resize; }
+.resize-handle.br { bottom: -5px; right: -5px; cursor: se-resize; }
+.rotate-handle {
+position: absolute;
+width: 10px;
+height: 10px;
+background: white;
+border: 1px solid #FF8C00;
+border-radius: 50%;
+top: -25px;
+left: 50%;
+transform: translateX(-50%);
+cursor: grab;
+}
+</style>
+</head>
+<body class="bg-gray-50">
+<!-- Nav Bar -->
+<nav class="fixed top-0 w-full bg-white shadow-md z-50 px-4 py-3 flex items-center justify-between">
+<div class="flex items-center">
+<a href="https://readdy.ai/home/2f3c8e55-ee0b-4f26-8c37-97c30ad562b4/71812afe-ef88-4030-8c14-fd5f5772e044" data-readdy="true" class="flex items-center">
+<i class="ri-arrow-left-s-line mr-2 text-gray-700"></i>
+<h1 class="text-xl font-['Pacifico'] text-primary">AfriPrint</h1>
+</a>
+</div>
+<div class="flex items-center space-x-3">
+<div class="w-8 h-8 flex items-center justify-center cursor-pointer">
+<i class="ri-search-line text-gray-600"></i>
+</div>
+<div class="w-8 h-8 flex items-center justify-center cursor-pointer">
+<i class="ri-shopping-cart-line text-gray-600"></i>
+</div>
+</div>
+</nav>
+<!-- Main Content -->
+<main class="pt-16 pb-20 px-4 bg-gray-50 min-h-screen">
+<!-- Progress Steps -->
+<div class="flex justify-between items-center mb-6 mt-2">
+<div class="progress-step completed flex flex-col items-center w-1/3">
+<div class="step-number w-6 h-6 rounded-full bg-secondary text-white flex items-center justify-center text-xs mb-1">1</div>
+<span class="text-xs">Modèle</span>
+</div>
+<div class="progress-step active flex flex-col items-center w-1/3">
+<div class="step-number w-6 h-6 rounded-full bg-primary text-white flex items-center justify-center text-xs mb-1">2</div>
+<span class="text-xs">Design</span>
+</div>
+<div class="progress-step flex flex-col items-center w-1/3">
+<div class="step-number w-6 h-6 rounded-full bg-gray-200 text-gray-600 flex items-center justify-center text-xs mb-1">3</div>
+<span class="text-xs">Validation</span>
+</div>
+</div>
+<h1 class="text-xl font-semibold mb-4">Finaliser votre design</h1>
+<!-- T-shirt Preview and Design Placement -->
+<div class="mb-6 bg-white rounded-lg p-4 shadow-sm">
+<div class="flex justify-between items-center mb-3">
+<h2 class="text-base font-medium">Aperçu et placement</h2>
+<div class="flex items-center bg-gray-100 p-1 rounded-full">
+<button class="view-toggle px-3 py-1 rounded-full bg-white text-gray-700 text-sm shadow-sm" data-view="front">Face</button>
+<button class="view-toggle px-3 py-1 rounded-full text-gray-600 text-sm" data-view="back">Dos</button>
+</div>
+</div>
+<div class="tshirt-preview bg-gray-50 rounded mb-4 flex items-center justify-center relative grid-snap">
+<img src="https://readdy.ai/api/search-image?query=white%2520t-shirt%2520mockup%2520front%2520view%2520on%2520transparent%2520background%252C%2520clean%2520professional%2520product%2520photography%252C%2520centered%252C%2520high%2520quality&width=200&height=300&seq=5&orientation=portrait" alt="T-shirt Preview Front" class="h-full object-contain" id="tshirtFront">
+<img src="https://readdy.ai/api/search-image?query=white%2520t-shirt%2520mockup%2520back%2520view%2520on%2520transparent%2520background%252C%2520clean%2520professional%2520product%2520photography%252C%2520centered%252C%2520high%2520quality&width=200&height=300&seq=5&orientation=portrait" alt="T-shirt Preview Back" class="h-full object-contain hidden" id="tshirtBack">
+<div class="design-element selected" id="mainDesign" style="top: 50%; left: 50%; transform: translate(-50%, -50%) rotate(0deg); width: 100px; height: 100px;">
+<img src="https://readdy.ai/api/search-image?query=simple%2520smiley%2520face%2520logo%252C%2520minimalist%2520design%252C%2520transparent%2520background&width=100&height=100&seq=6&orientation=squarish" alt="Design" class="w-full h-full object-contain" id="designImage">
+<div class="resize-handle tl"></div>
+<div class="resize-handle tr"></div>
+<div class="resize-handle bl"></div>
+<div class="resize-handle br"></div>
+<div class="rotate-handle"></div>
+</div>
+<!-- Alignment Guides -->
+<div class="absolute inset-0 pointer-events-none">
+<div class="absolute top-1/2 left-0 right-0 border-t border-dashed border-primary opacity-30 transform -translate-y-1/2"></div>
+<div class="absolute top-0 bottom-0 left-1/2 border-l border-dashed border-primary opacity-30 transform -translate-x-1/2"></div>
+</div>
+</div>
+<!-- Quick Actions -->
+<div class="flex justify-between mb-4">
+<button class="bg-gray-100 text-gray-700 px-3 py-2 rounded-button text-xs cursor-pointer flex items-center" id="centerDesign">
+<i class="ri-align-center mr-1"></i> Centrer
+</button>
+<button class="bg-gray-100 text-gray-700 px-3 py-2 rounded-button text-xs cursor-pointer flex items-center" id="resetRotation">
+<i class="ri-refresh-line mr-1"></i> Réinitialiser
+</button>
+<button class="bg-gray-100 text-gray-700 px-3 py-2 rounded-button text-xs cursor-pointer flex items-center" id="flipHorizontal">
+<i class="ri-swap-line mr-1"></i> Retourner
+</button>
+</div>
+<!-- Design Controls -->
+<div class="grid grid-cols-2 gap-4 mb-4">
+<div>
+<label class="text-xs text-gray-600 block mb-1">Taille</label>
+<input type="range" min="50" max="150" value="100" class="w-full h-2 bg-gray-200 rounded-full appearance-none" id="sizeSlider">
+</div>
+<div>
+<label class="text-xs text-gray-600 block mb-1">Rotation</label>
+<input type="range" min="0" max="360" value="0" class="w-full h-2 bg-gray-200 rounded-full appearance-none" id="rotationSlider">
+</div>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div>
+<label class="text-xs text-gray-600 block mb-1">Position X</label>
+<input type="range" min="-100" max="100" value="0" class="w-full h-2 bg-gray-200 rounded-full appearance-none" id="positionXSlider">
+</div>
+<div>
+<label class="text-xs text-gray-600 block mb-1">Position Y</label>
+<input type="range" min="-100" max="100" value="0" class="w-full h-2 bg-gray-200 rounded-full appearance-none" id="positionYSlider">
+</div>
+</div>
+</div>
+<!-- Add Elements Section -->
+<div class="mb-6">
+<h2 class="text-base font-medium mb-3">Ajouter des éléments</h2>
+<!-- Element Types Tabs -->
+<div class="flex mb-4 bg-gray-100 p-1 rounded-full">
+<button class="element-tab flex-1 px-3 py-1 rounded-full bg-white text-gray-700 text-sm shadow-sm" data-type="text">Texte</button>
+<button class="element-tab flex-1 px-3 py-1 rounded-full text-gray-600 text-sm" data-type="shapes">Formes</button>
+<button class="element-tab flex-1 px-3 py-1 rounded-full text-gray-600 text-sm" data-type="icons">Icônes</button>
+</div>
+<!-- Text Elements Panel -->
+<div class="element-panel" id="textPanel">
+<div class="mb-4">
+<input type="text" placeholder="Saisir votre texte" class="w-full px-3 py-2 border border-gray-300 rounded-button text-sm" id="newTextInput">
+<div class="flex mt-2 space-x-2">
+<select class="flex-1 px-3 py-2 border border-gray-300 rounded-button text-sm bg-white" id="fontSelect">
+<option value="Montserrat">Montserrat</option>
+<option value="Pacifico">Pacifico</option>
+<option value="Arial">Arial</option>
+<option value="Times New Roman">Times New Roman</option>
+</select>
+<button class="w-8 h-8 flex items-center justify-center bg-gray-100 rounded-button cursor-pointer">
+<i class="ri-font-size-2 text-gray-600"></i>
+</button>
+<button class="w-8 h-8 flex items-center justify-center bg-gray-100 rounded-button cursor-pointer">
+<i class="ri-font-color text-gray-600"></i>
+</button>
+</div>
+<button class="w-full mt-2 bg-primary text-white py-2 rounded-button text-sm cursor-pointer" id="addTextElement">
+Ajouter le texte
+</button>
+</div>
+<!-- Text Styles -->
+<div class="grid grid-cols-3 gap-2 mb-4">
+<div class="text-style cursor-pointer p-2 border border-gray-200 rounded bg-white flex items-center justify-center" data-style="normal">
+<span class="text-sm">Texte</span>
+</div>
+<div class="text-style cursor-pointer p-2 border border-gray-200 rounded bg-white flex items-center justify-center" data-style="bold">
+<span class="text-sm font-bold">Texte</span>
+</div>
+<div class="text-style cursor-pointer p-2 border border-gray-200 rounded bg-white flex items-center justify-center" data-style="italic">
+<span class="text-sm italic">Texte</span>
+</div>
+<div class="text-style cursor-pointer p-2 border border-gray-200 rounded bg-white flex items-center justify-center" data-style="curved">
+<span class="text-sm font-['Pacifico']">Texte</span>
+</div>
+<div class="text-style cursor-pointer p-2 border border-gray-200 rounded bg-white flex items-center justify-center" data-style="shadow">
+<span class="text-sm" style="text-shadow: 1px 1px 2px rgba(0,0,0,0.3)">Texte</span>
+</div>
+<div class="text-style cursor-pointer p-2 border border-gray-200 rounded bg-white flex items-center justify-center" data-style="outline">
+<span class="text-sm" style="-webkit-text-stroke: 1px #000; color: white;">Texte</span>
+</div>
+</div>
+</div>
+<!-- Shapes Panel (Hidden by default) -->
+<div class="element-panel hidden" id="shapesPanel">
+<div class="grid grid-cols-4 gap-2">
+<div class="shape-item cursor-pointer p-2 border border-gray-200 rounded bg-white flex items-center justify-center" data-shape="circle">
+<div class="w-10 h-10 bg-primary rounded-full"></div>
+</div>
+<div class="shape-item cursor-pointer p-2 border border-gray-200 rounded bg-white flex items-center justify-center" data-shape="square">
+<div class="w-10 h-10 bg-primary"></div>
+</div>
+<div class="shape-item cursor-pointer p-2 border border-gray-200 rounded bg-white flex items-center justify-center" data-shape="triangle">
+<div class="w-0 h-0 border-l-[20px] border-r-[20px] border-b-[35px] border-l-transparent border-r-transparent border-b-primary"></div>
+</div>
+<div class="shape-item cursor-pointer p-2 border border-gray-200 rounded bg-white flex items-center justify-center" data-shape="heart">
+<i class="ri-heart-fill text-primary text-3xl"></i>
+</div>
+<div class="shape-item cursor-pointer p-2 border border-gray-200 rounded bg-white flex items-center justify-center" data-shape="star">
+<i class="ri-star-fill text-primary text-3xl"></i>
+</div>
+<div class="shape-item cursor-pointer p-2 border border-gray-200 rounded bg-white flex items-center justify-center" data-shape="rectangle">
+<div class="w-12 h-8 bg-primary"></div>
+</div>
+<div class="shape-item cursor-pointer p-2 border border-gray-200 rounded bg-white flex items-center justify-center" data-shape="oval">
+<div class="w-12 h-8 bg-primary rounded-full"></div>
+</div>
+<div class="shape-item cursor-pointer p-2 border border-gray-200 rounded bg-white flex items-center justify-center" data-shape="hexagon">
+<i class="ri-hexagon-fill text-primary text-3xl"></i>
+</div>
+</div>
+</div>
+<!-- Icons Panel (Hidden by default) -->
+<div class="element-panel hidden" id="iconsPanel">
+<div class="grid grid-cols-4 gap-2">
+<div class="icon-item cursor-pointer p-2 border border-gray-200 rounded bg-white flex items-center justify-center">
+<i class="ri-heart-fill text-primary text-2xl"></i>
+</div>
+<div class="icon-item cursor-pointer p-2 border border-gray-200 rounded bg-white flex items-center justify-center">
+<i class="ri-star-fill text-primary text-2xl"></i>
+</div>
+<div class="icon-item cursor-pointer p-2 border border-gray-200 rounded bg-white flex items-center justify-center">
+<i class="ri-flag-fill text-primary text-2xl"></i>
+</div>
+<div class="icon-item cursor-pointer p-2 border border-gray-200 rounded bg-white flex items-center justify-center">
+<i class="ri-music-fill text-primary text-2xl"></i>
+</div>
+<div class="icon-item cursor-pointer p-2 border border-gray-200 rounded bg-white flex items-center justify-center">
+<i class="ri-basketball-fill text-primary text-2xl"></i>
+</div>
+<div class="icon-item cursor-pointer p-2 border border-gray-200 rounded bg-white flex items-center justify-center">
+<i class="ri-football-fill text-primary text-2xl"></i>
+</div>
+<div class="icon-item cursor-pointer p-2 border border-gray-200 rounded bg-white flex items-center justify-center">
+<i class="ri-leaf-fill text-primary text-2xl"></i>
+</div>
+<div class="icon-item cursor-pointer p-2 border border-gray-200 rounded bg-white flex items-center justify-center">
+<i class="ri-sun-fill text-primary text-2xl"></i>
+</div>
+</div>
+</div>
+</div>
+<!-- Popular Designs Gallery -->
+<div class="mb-6 bg-white rounded-lg p-4 shadow-sm">
+<h2 class="text-base font-medium mb-3">Designs populaires</h2>
+<div class="grid grid-cols-4 gap-2">
+<div class="design-thumbnail cursor-pointer p-1 border border-gray-200 rounded bg-white" id="design1Thumbnail">
+<img src="https://readdy.ai/api/search-image?query=minimalist%2520african%2520pattern%2520design%252C%2520simple%2520lines%252C%2520transparent%2520background%252C%2520vector%2520style&width=70&height=70&seq=7&orientation=squarish" alt="Design 1" class="w-full h-auto" id="design1Image">
+</div>
+<div class="design-thumbnail cursor-pointer p-1 border border-gray-200 rounded bg-white" id="design2Thumbnail">
+<img src="https://readdy.ai/api/search-image?query=abstract%2520geometric%2520pattern%252C%2520african%2520style%252C%2520simple%2520design%252C%2520transparent%2520background%252C%2520vector%2520style&width=70&height=70&seq=8&orientation=squarish" alt="Design 2" class="w-full h-auto" id="design2Image">
+</div>
+<div class="design-thumbnail cursor-pointer p-1 border border-gray-200 rounded bg-white" id="design3Thumbnail">
+<img src="https://readdy.ai/api/search-image?query=minimalist%2520lion%2520silhouette%252C%2520african%2520wildlife%252C%2520simple%2520design%252C%2520transparent%2520background%252C%2520vector%2520style&width=70&height=70&seq=9&orientation=squarish" alt="Design 3" class="w-full h-auto" id="design3Image">
+</div>
+<div class="design-thumbnail cursor-pointer p-1 border border-gray-200 rounded bg-white" id="design4Thumbnail">
+<img src="https://readdy.ai/api/search-image?query=tribal%2520mask%2520design%252C%2520african%2520art%252C%2520simple%2520lines%252C%2520transparent%2520background%252C%2520vector%2520style&width=70&height=70&seq=10&orientation=squarish" alt="Design 4" class="w-full h-auto" id="design4Image">
+</div>
+<div class="design-thumbnail cursor-pointer p-1 border border-gray-200 rounded bg-white">
+<img src="https://readdy.ai/api/search-image?query=baobab%2520tree%2520silhouette%252C%2520african%2520landscape%252C%2520simple%2520design%252C%2520transparent%2520background%252C%2520vector%2520style&width=70&height=70&seq=11&orientation=squarish" alt="Design 5" class="w-full h-auto">
+</div>
+<div class="design-thumbnail cursor-pointer p-1 border border-gray-200 rounded bg-white">
+<img src="https://readdy.ai/api/search-image?query=african%2520map%2520outline%252C%2520simple%2520design%252C%2520transparent%2520background%252C%2520vector%2520style&width=70&height=70&seq=12&orientation=squarish" alt="Design 6" class="w-full h-auto">
+</div>
+<div class="design-thumbnail cursor-pointer p-1 border border-gray-200 rounded bg-white">
+<img src="https://readdy.ai/api/search-image?query=elephant%2520silhouette%252C%2520african%2520wildlife%252C%2520simple%2520design%252C%2520transparent%2520background%252C%2520vector%2520style&width=70&height=70&seq=13&orientation=squarish" alt="Design 7" class="w-full h-auto">
+</div>
+<div class="design-thumbnail cursor-pointer p-1 border border-gray-200 rounded bg-white">
+<img src="https://readdy.ai/api/search-image?query=african%2520drum%2520illustration%252C%2520simple%2520design%252C%2520transparent%2520background%252C%2520vector%2520style&width=70&height=70&seq=14&orientation=squarish" alt="Design 8" class="w-full h-auto">
+</div>
+</div>
+</div>
+<!-- Upload Custom Design -->
+<div class="mb-6 bg-white rounded-lg p-4 shadow-sm">
+<h2 class="text-base font-medium mb-3">Télécharger votre propre design</h2>
+<div class="border-2 border-dashed border-gray-300 rounded-lg p-4 flex flex-col items-center justify-center cursor-pointer transition-all duration-200" id="uploadArea">
+<div class="w-12 h-12 flex items-center justify-center bg-gray-100 rounded-full mb-2 relative">
+<input type="file" id="customDesignUpload" accept="image/png,image/jpeg,image/svg+xml" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer">
+<i class="ri-upload-2-line text-gray-500 ri-xl pointer-events-none"></i>
+</div>
+<p class="text-sm text-gray-600 mb-1" id="uploadText">Cliquez pour télécharger</p>
+<p class="text-xs text-gray-500">PNG, JPG ou SVG (max 5MB)</p>
+<div id="uploadSpinner" class="hidden">
+<div class="w-6 h-6 border-2 border-gray-300 border-t-primary rounded-full animate-spin"></div>
+</div>
+<div id="uploadPreview" class="hidden mt-3 w-full max-w-[200px]">
+<img src="" alt="Preview" class="w-full h-auto rounded-lg shadow-sm">
+<div class="flex items-center justify-between mt-2">
+<span class="text-xs text-gray-500" id="uploadFileName"></span>
+<button id="removeUpload" class="text-xs text-red-500 hover:text-red-600">Supprimer</button>
+</div>
+</div>
+<div id="uploadProgress" class="hidden w-full mt-3">
+<div class="h-1 w-full bg-gray-200 rounded-full overflow-hidden">
+<div id="uploadProgressBar" class="h-full bg-primary transition-all duration-300" style="width: 0%"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Design Summary -->
+<div class="mb-6 bg-white rounded-lg p-4 shadow-sm">
+<h2 class="text-base font-medium mb-3">Résumé de votre design</h2>
+<div class="flex items-center justify-between mb-2">
+<div class="flex items-center">
+<div class="w-10 h-10 bg-white border border-gray-300 rounded-full mr-3 flex items-center justify-center overflow-hidden">
+<img src="https://readdy.ai/api/search-image?query=simple%2520smiley%2520face%2520logo%252C%2520minimalist%2520design%252C%2520transparent%2520background&width=40&height=40&seq=15&orientation=squarish" alt="Design thumbnail" class="w-6 h-6 object-contain">
+</div>
+<div>
+<p class="text-sm font-medium">Design principal</p>
+<p class="text-xs text-gray-500">Taille: 100 x 100px</p>
+</div>
+</div>
+<button id="editMainDesignBtn" class="text-xs text-primary cursor-pointer">
+Modifier
+</button>
+<!-- Modal Dialog -->
+<div id="editDesignModal" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden flex items-center justify-center">
+<div class="bg-white rounded-lg w-[340px] mx-4">
+<div class="p-4 border-b border-gray-100 flex justify-between items-center">
+<h3 class="text-base font-medium">Modifier le design principal</h3>
+<button id="closeEditModal" class="w-8 h-8 flex items-center justify-center rounded-full hover:bg-gray-100">
+<i class="ri-close-line text-gray-500"></i>
+</button>
+</div>
+<div class="p-4 space-y-4">
+<!-- Image Preview -->
+<div class="flex justify-center mb-4">
+<div class="w-32 h-32 bg-gray-50 rounded-lg flex items-center justify-center overflow-hidden">
+<img id="modalDesignPreview" src="" alt="Design Preview" class="w-full h-full object-contain">
+</div>
+</div>
+<!-- Image Upload -->
+<div class="space-y-2">
+<label class="text-sm text-gray-600">Changer l'image</label>
+<div class="border-2 border-dashed border-gray-200 rounded-lg p-3 text-center cursor-pointer" id="modalUploadArea">
+<input type="file" id="modalImageUpload" class="hidden" accept="image/png,image/jpeg,image/svg+xml">
+<i class="ri-upload-2-line text-gray-400 text-xl mb-1"></i>
+<p class="text-xs text-gray-500">Cliquez pour télécharger</p>
+</div>
+</div>
+<!-- Size Control -->
+<div class="space-y-2">
+<label class="text-sm text-gray-600">Taille</label>
+<input type="range" id="modalSizeSlider" min="50" max="150" class="w-full h-2 bg-gray-200 rounded-full appearance-none">
+</div>
+<!-- Rotation Control -->
+<div class="space-y-2">
+<label class="text-sm text-gray-600">Rotation</label>
+<input type="range" id="modalRotationSlider" min="0" max="360" class="w-full h-2 bg-gray-200 rounded-full appearance-none">
+</div>
+<!-- Effects -->
+<div class="space-y-2">
+<label class="text-sm text-gray-600">Effets</label>
+<div class="grid grid-cols-4 gap-2">
+<button class="p-2 border border-gray-200 rounded bg-white text-xs" data-effect="none">Normal</button>
+<button class="p-2 border border-gray-200 rounded bg-white text-xs" data-effect="grayscale">N&B</button>
+<button class="p-2 border border-gray-200 rounded bg-white text-xs" data-effect="sepia">Sépia</button>
+<button class="p-2 border border-gray-200 rounded bg-white text-xs" data-effect="invert">Inverser</button>
+</div>
+</div>
+</div>
+<div class="p-4 border-t border-gray-100 flex space-x-3">
+<button id="cancelEditModal" class="flex-1 py-2 border border-gray-300 text-gray-700 rounded-button text-sm">Annuler</button>
+<button id="applyEditModal" class="flex-1 py-2 bg-primary text-white rounded-button text-sm">Appliquer</button>
+</div>
+</div>
+</div>
+</div>
+<div id="elementsList" class="space-y-2">
+<!-- Elements will be added here dynamically -->
+</div>
+</div>
+<!-- Action Buttons -->
+<div class="flex space-x-3">
+<a href="https://readdy.ai/home/2f3c8e55-ee0b-4f26-8c37-97c30ad562b4/71812afe-ef88-4030-8c14-fd5f5772e044" data-readdy="true" class="w-1/3 py-3 bg-white border border-gray-300 text-gray-700 rounded-button cursor-pointer flex items-center justify-center no-underline">
+<i class="ri-arrow-left-s-line mr-1"></i> Retour
+</a>
+<a href="https://readdy.ai/home/2f3c8e55-ee0b-4f26-8c37-97c30ad562b4/facb4230-e79c-4a35-9353-ce4e265162fe" data-readdy="true" class="w-2/3 py-3 bg-primary text-white rounded-button cursor-pointer flex items-center justify-center no-underline">
+Continuer vers validation <i class="ri-arrow-right-s-line ml-1"></i>
+</a>
+</div>
+</main>
+<!-- Tab Bar -->
+<div class="fixed bottom-0 w-full bg-white border-t border-gray-200 px-2 py-1 flex justify-between z-50">
+<a href="#" class="flex flex-col items-center justify-center w-1/5 py-1 cursor-pointer">
+<div class="w-6 h-6 flex items-center justify-center">
+<i class="ri-home-line text-gray-500"></i>
+</div>
+<span class="text-xs text-gray-500">Accueil</span>
+</a>
+<a href="#" class="flex flex-col items-center justify-center w-1/5 py-1 cursor-pointer">
+<div class="w-6 h-6 flex items-center justify-center">
+<i class="ri-t-shirt-line text-primary"></i>
+</div>
+<span class="text-xs text-primary">Produits</span>
+</a>
+<a href="#" class="flex flex-col items-center justify-center w-1/5 py-1 cursor-pointer">
+<div class="w-6 h-6 flex items-center justify-center">
+<i class="ri-palette-line text-gray-500"></i>
+</div>
+<span class="text-xs text-gray-500">Design</span>
+</a>
+<a href="#" class="flex flex-col items-center justify-center w-1/5 py-1 cursor-pointer">
+<div class="w-6 h-6 flex items-center justify-center">
+<i class="ri-shopping-cart-line text-gray-500"></i>
+</div>
+<span class="text-xs text-gray-500">Panier</span>
+</a>
+<a href="#" class="flex flex-col items-center justify-center w-1/5 py-1 cursor-pointer">
+<div class="w-6 h-6 flex items-center justify-center">
+<i class="ri-user-line text-gray-500"></i>
+</div>
+<span class="text-xs text-gray-500">Compte</span>
+</a>
+</div>
+<script>
+let currentRotation = 0;
+let xOffset = 0;
+let yOffset = 0;
+document.addEventListener('DOMContentLoaded', function() {
+// View toggle functionality
+const viewToggleButtons = document.querySelectorAll('.view-toggle');
+const tshirtFront = document.getElementById('tshirtFront');
+const tshirtBack = document.getElementById('tshirtBack');
+viewToggleButtons.forEach(button => {
+button.addEventListener('click', function() {
+const view = this.getAttribute('data-view');
+viewToggleButtons.forEach(btn => {
+btn.classList.remove('bg-white', 'shadow-sm', 'text-gray-700');
+btn.classList.add('text-gray-600');
+});
+this.classList.add('bg-white', 'shadow-sm', 'text-gray-700');
+this.classList.remove('text-gray-600');
+if (view === 'front') {
+tshirtFront.classList.remove('hidden');
+tshirtBack.classList.add('hidden');
+} else {
+tshirtFront.classList.add('hidden');
+tshirtBack.classList.remove('hidden');
+}
+});
+});
+// Element type tabs
+const elementTabs = document.querySelectorAll('.element-tab');
+const elementPanels = document.querySelectorAll('.element-panel');
+elementTabs.forEach(tab => {
+tab.addEventListener('click', function() {
+const type = this.getAttribute('data-type');
+elementTabs.forEach(t => {
+t.classList.remove('bg-white', 'shadow-sm', 'text-gray-700');
+t.classList.add('text-gray-600');
+});
+this.classList.add('bg-white', 'shadow-sm', 'text-gray-700');
+this.classList.remove('text-gray-600');
+elementPanels.forEach(panel => {
+panel.classList.add('hidden');
+});
+document.getElementById(`${type}Panel`).classList.remove('hidden');
+});
+});
+// Main design dragging functionality
+const mainDesign = document.getElementById('mainDesign');
+let isDragging = false;
+let initialX, initialY;
+let xOffset = 0;
+let yOffset = 0;
+function dragStart(e) {
+if (e.target.closest('.resize-handle') || e.target.closest('.rotate-handle')) {
+return;
+}
+if (e.type === 'touchstart') {
+initialX = e.touches[0].clientX - xOffset;
+initialY = e.touches[0].clientY - yOffset;
+} else {
+initialX = e.clientX - xOffset;
+initialY = e.clientY - yOffset;
+}
+isDragging = true;
+}
+function dragEnd() {
+isDragging = false;
+}
+function drag(e) {
+if (!isDragging) return;
+e.preventDefault();
+let currentX, currentY;
+if (e.type === 'touchmove') {
+currentX = e.touches[0].clientX - initialX;
+currentY = e.touches[0].clientY - initialY;
+} else {
+currentX = e.clientX - initialX;
+currentY = e.clientY - initialY;
+}
+xOffset = currentX;
+yOffset = currentY;
+updatePosition(currentX, currentY);
+updatePositionSliders(currentX, currentY);
+}
+function updatePosition(x, y) {
+mainDesign.style.transform = `translate(calc(-50% + ${x}px), calc(-50% + ${y}px)) rotate(${currentRotation}deg)`;
+}
+function updatePositionSliders(x, y) {
+positionXSlider.value = x;
+positionYSlider.value = y;
+}
+mainDesign.addEventListener('mousedown', dragStart);
+mainDesign.addEventListener('touchstart', dragStart);
+document.addEventListener('mouseup', dragEnd);
+document.addEventListener('touchend', dragEnd);
+document.addEventListener('mousemove', drag);
+document.addEventListener('touchmove', drag);
+// Size slider functionality
+const sizeSlider = document.getElementById('sizeSlider');
+sizeSlider.addEventListener('input', function() {
+const size = this.value;
+mainDesign.style.width = `${size}px`;
+mainDesign.style.height = `${size}px`;
+});
+// Rotation slider functionality
+const rotationSlider = document.getElementById('rotationSlider');
+rotationSlider.addEventListener('input', function() {
+currentRotation = this.value;
+mainDesign.style.transform = `translate(calc(-50% + ${xOffset}px), calc(-50% + ${yOffset}px)) rotate(${currentRotation}deg)`;
+});
+// Position sliders functionality
+const positionXSlider = document.getElementById('positionXSlider');
+const positionYSlider = document.getElementById('positionYSlider');
+positionXSlider.addEventListener('input', function() {
+xOffset = parseInt(this.value);
+updatePosition(xOffset, yOffset);
+});
+positionYSlider.addEventListener('input', function() {
+yOffset = parseInt(this.value);
+updatePosition(xOffset, yOffset);
+});
+// Center design button
+const centerDesignBtn = document.getElementById('centerDesign');
+centerDesignBtn.addEventListener('click', function() {
+xOffset = 0;
+yOffset = 0;
+updatePosition(0, 0);
+updatePositionSliders(0, 0);
+});
+// Reset rotation button
+const resetRotationBtn = document.getElementById('resetRotation');
+resetRotationBtn.addEventListener('click', function() {
+currentRotation = 0;
+rotationSlider.value = 0;
+updatePosition(xOffset, yOffset);
+});
+// Flip horizontal button
+const flipHorizontalBtn = document.getElementById('flipHorizontal');
+let isFlipped = false;
+flipHorizontalBtn.addEventListener('click', function() {
+isFlipped = !isFlipped;
+const designImage = document.getElementById('designImage');
+designImage.style.transform = isFlipped ? 'scaleX(-1)' : 'scaleX(1)';
+});
+// Add text element functionality
+const addTextElementBtn = document.getElementById('addTextElement');
+const newTextInput = document.getElementById('newTextInput');
+const fontSelect = document.getElementById('fontSelect');
+const elementsList = document.getElementById('elementsList');
+let elementCounter = 0;
+addTextElementBtn.addEventListener('click', function() {
+const text = newTextInput.value.trim();
+if (!text) return;
+const font = fontSelect.value;
+elementCounter++;
+// Add to preview
+const textElement = document.createElement('div');
+textElement.className = 'design-element';
+textElement.id = `element-${elementCounter}`;
+textElement.style.top = '50%';
+textElement.style.left = '50%';
+textElement.style.transform = 'translate(-50%, -50%)';
+textElement.style.fontFamily = font;
+textElement.innerHTML = `
+<p class="text-lg">${text}</p>
+<div class="resize-handle tl"></div>
+<div class="resize-handle tr"></div>
+<div class="resize-handle bl"></div>
+<div class="resize-handle br"></div>
+<div class="rotate-handle"></div>
+`;
+const tshirtPreview = document.querySelector('.tshirt-preview');
+tshirtPreview.appendChild(textElement);
+// Add to elements list
+const elementItem = document.createElement('div');
+elementItem.className = 'flex items-center justify-between py-2 border-t border-gray-100';
+elementItem.innerHTML = `
+<div class="flex items-center">
+<div class="w-8 h-8 bg-gray-100 rounded flex items-center justify-center mr-2">
+<i class="ri-text text-gray-600"></i>
+</div>
+<div>
+<p class="text-xs font-medium">${text}</p>
+<p class="text-xs text-gray-500">Texte</p>
+</div>
+</div>
+<div class="flex space-x-1">
+<button class="w-6 h-6 flex items-center justify-center bg-gray-100 rounded-full text-gray-600 cursor-pointer edit-element" data-id="${elementCounter}">
+<i class="ri-edit-line text-xs"></i>
+</button>
+<button class="w-6 h-6 flex items-center justify-center bg-gray-100 rounded-full text-red-500 cursor-pointer delete-element" data-id="${elementCounter}">
+<i class="ri-delete-bin-line text-xs"></i>
+</button>
+</div>
+`;
+elementsList.appendChild(elementItem);
+// Clear input
+newTextInput.value = '';
+// Add event listeners for the new element
+setupElementDragging(textElement);
+// Add delete functionality
+const deleteBtn = elementItem.querySelector('.delete-element');
+deleteBtn.addEventListener('click', function() {
+const id = this.getAttribute('data-id');
+const element = document.getElementById(`element-${id}`);
+const elementItem = this.closest('.flex.items-center.justify-between');
+showConfirmDialog('Êtes-vous sûr de vouloir supprimer cet élément ?', () => {
+element.remove();
+elementItem.remove();
+showNotification('Élément supprimé avec succès');
+});
+});
+});
+function setupElementDragging(element) {
+let isDragging = false;
+let initialX, initialY;
+let xOffset = 0;
+let yOffset = 0;
+element.addEventListener('mousedown', function(e) {
+if (e.target.closest('.resize-handle') || e.target.closest('.rotate-handle')) {
+return;
+}
+initialX = e.clientX - xOffset;
+initialY = e.clientY - yOffset;
+isDragging = true;
+// Make this the selected element
+document.querySelectorAll('.design-element').forEach(el => {
+el.classList.remove('selected');
+});
+element.classList.add('selected');
+});
+document.addEventListener('mouseup', function() {
+isDragging = false;
+});
+document.addEventListener('mousemove', function(e) {
+if (!isDragging) return;
+e.preventDefault();
+const currentX = e.clientX - initialX;
+const currentY = e.clientY - initialY;
+xOffset = currentX;
+yOffset = currentY;
+element.style.transform = `translate(calc(-50% + ${currentX}px), calc(-50% + ${currentY}px))`;
+});
+}
+// Design thumbnails selection
+const designThumbnails = document.querySelectorAll('.design-thumbnail');
+const designImage = document.getElementById('designImage');
+const mainDesign = document.getElementById('mainDesign');
+designThumbnails.forEach((thumbnail, index) => {
+thumbnail.addEventListener('click', function() {
+const imgSrc = document.getElementById(`design${index + 1}Image`).src;
+designImage.src = imgSrc;
+// Center the design
+xOffset = 0;
+yOffset = 0;
+currentRotation = 0;
+// Reset size and position
+mainDesign.style.width = '100px';
+mainDesign.style.height = '100px';
+mainDesign.style.transform = 'translate(-50%, -50%) rotate(0deg)';
+// Reset control sliders
+document.getElementById('sizeSlider').value = 100;
+document.getElementById('rotationSlider').value = 0;
+document.getElementById('positionXSlider').value = 0;
+document.getElementById('positionYSlider').value = 0;
+// Show confirmation message
+showNotification('Design appliqué avec succès');
+});
+});
+// Shape items selection
+const shapeItems = document.querySelectorAll('.shape-item');
+shapeItems.forEach(item => {
+item.addEventListener('click', function() {
+const shape = this.getAttribute('data-shape');
+elementCounter++;
+// Create shape element
+const shapeElement = document.createElement('div');
+shapeElement.className = 'design-element';
+shapeElement.id = `element-${elementCounter}`;
+shapeElement.style.top = '50%';
+shapeElement.style.left = '50%';
+shapeElement.style.transform = 'translate(-50%, -50%)';
+// Set shape content based on type
+switch(shape) {
+case 'circle':
+shapeElement.innerHTML = `<div class="w-16 h-16 bg-primary rounded-full"></div>`;
+break;
+case 'square':
+shapeElement.innerHTML = `<div class="w-16 h-16 bg-primary"></div>`;
+break;
+case 'triangle':
+shapeElement.innerHTML = `<div class="w-0 h-0 border-l-[25px] border-r-[25px] border-b-[40px] border-l-transparent border-r-transparent border-b-primary"></div>`;
+break;
+case 'heart':
+shapeElement.innerHTML = `<i class="ri-heart-fill text-primary text-4xl"></i>`;
+break;
+case 'star':
+shapeElement.innerHTML = `<i class="ri-star-fill text-primary text-4xl"></i>`;
+break;
+case 'rectangle':
+shapeElement.innerHTML = `<div class="w-24 h-12 bg-primary"></div>`;
+break;
+case 'oval':
+shapeElement.innerHTML = `<div class="w-24 h-12 bg-primary rounded-full"></div>`;
+break;
+case 'hexagon':
+shapeElement.innerHTML = `<i class="ri-hexagon-fill text-primary text-4xl"></i>`;
+break;
+}
+// Add resize handles
+shapeElement.innerHTML += `
+<div class="resize-handle tl"></div>
+<div class="resize-handle tr"></div>
+<div class="resize-handle bl"></div>
+<div class="resize-handle br"></div>
+<div class="rotate-handle"></div>
+`;
+const tshirtPreview = document.querySelector('.tshirt-preview');
+tshirtPreview.appendChild(shapeElement);
+// Add to elements list
+const elementItem = document.createElement('div');
+elementItem.className = 'flex items-center justify-between py-2 border-t border-gray-100';
+elementItem.innerHTML = `
+<div class="flex items-center">
+<div class="w-8 h-8 bg-gray-100 rounded flex items-center justify-center mr-2">
+<i class="ri-shape-fill text-gray-600"></i>
+</div>
+<div>
+<p class="text-xs font-medium">${shape.charAt(0).toUpperCase() + shape.slice(1)}</p>
+<p class="text-xs text-gray-500">Forme</p>
+</div>
+</div>
+<div class="flex space-x-1">
+<button class="w-6 h-6 flex items-center justify-center bg-gray-100 rounded-full text-gray-600 cursor-pointer edit-element" data-id="${elementCounter}">
+<i class="ri-edit-line text-xs"></i>
+</button>
+<button class="w-6 h-6 flex items-center justify-center bg-gray-100 rounded-full text-red-500 cursor-pointer delete-element" data-id="${elementCounter}">
+<i class="ri-delete-bin-line text-xs"></i>
+</button>
+</div>
+`;
+elementsList.appendChild(elementItem);
+// Add event listeners for the new element
+setupElementDragging(shapeElement);
+// Add delete functionality
+const deleteBtn = elementItem.querySelector('.delete-element');
+deleteBtn.addEventListener('click', function() {
+const id = this.getAttribute('data-id');
+const element = document.getElementById(`element-${id}`);
+const elementItem = this.closest('.flex.items-center.justify-between');
+showConfirmDialog('Êtes-vous sûr de vouloir supprimer cet élément ?', () => {
+element.remove();
+elementItem.remove();
+showNotification('Élément supprimé avec succès');
+});
+});
+// Show confirmation message
+showNotification('Forme ajoutée avec succès');
+});
+});
+// Icon items selection
+const iconItems = document.querySelectorAll('.icon-item');
+iconItems.forEach(item => {
+item.addEventListener('click', function() {
+const iconElement = document.createElement('div');
+elementCounter++;
+iconElement.className = 'design-element';
+iconElement.id = `element-${elementCounter}`;
+iconElement.style.top = '50%';
+iconElement.style.left = '50%';
+iconElement.style.transform = 'translate(-50%, -50%)';
+const iconClass = this.querySelector('i').className;
+iconElement.innerHTML = `
+<i class="${iconClass} text-4xl"></i>
+<div class="resize-handle tl"></div>
+<div class="resize-handle tr"></div>
+<div class="resize-handle bl"></div>
+<div class="resize-handle br"></div>
+<div class="rotate-handle"></div>
+`;
+const tshirtPreview = document.querySelector('.tshirt-preview');
+tshirtPreview.appendChild(iconElement);
+// Add to elements list
+const elementItem = document.createElement('div');
+elementItem.className = 'flex items-center justify-between py-2 border-t border-gray-100';
+elementItem.innerHTML = `
+<div class="flex items-center">
+<div class="w-8 h-8 bg-gray-100 rounded flex items-center justify-center mr-2">
+<i class="${iconClass} text-gray-600"></i>
+</div>
+<div>
+<p class="text-xs font-medium">Icône</p>
+<p class="text-xs text-gray-500">Élément</p>
+</div>
+</div>
+<div class="flex space-x-1">
+<button class="w-6 h-6 flex items-center justify-center bg-gray-100 rounded-full text-gray-600 cursor-pointer edit-element" data-id="${elementCounter}">
+<i class="ri-edit-line text-xs"></i>
+</button>
+<button class="w-6 h-6 flex items-center justify-center bg-gray-100 rounded-full text-red-500 cursor-pointer delete-element" data-id="${elementCounter}">
+<i class="ri-delete-bin-line text-xs"></i>
+</button>
+</div>
+`;
+elementsList.appendChild(elementItem);
+// Add event listeners for the new element
+setupElementDragging(iconElement);
+// Add delete functionality
+const deleteBtn = elementItem.querySelector('.delete-element');
+deleteBtn.addEventListener('click', function() {
+const id = this.getAttribute('data-id');
+const element = document.getElementById(`element-${id}`);
+const elementItem = this.closest('.flex.items-center.justify-between');
+showConfirmDialog('Êtes-vous sûr de vouloir supprimer cet élément ?', () => {
+element.remove();
+elementItem.remove();
+showNotification('Élément supprimé avec succès');
+});
+});
+// Show confirmation message
+showNotification('Icône ajoutée avec succès');
+});
+});
+// File upload functionality
+const customDesignUpload = document.getElementById('customDesignUpload');
+const uploadText = document.getElementById('uploadText');
+const uploadSpinner = document.getElementById('uploadSpinner');
+const uploadArea = document.getElementById('uploadArea');
+uploadText.addEventListener('click', function() {
+customDesignUpload.click();
+});
+const uploadArea = document.getElementById('uploadArea');
+uploadArea.addEventListener('dragover', function(e) {
+e.preventDefault();
+this.classList.add('border-primary', 'bg-primary', 'bg-opacity-5');
+this.querySelector('i').classList.add('text-primary');
+});
+uploadArea.addEventListener('dragleave', function(e) {
+e.preventDefault();
+this.classList.remove('border-primary', 'bg-primary', 'bg-opacity-5');
+this.querySelector('i').classList.remove('text-primary');
+});
+document.getElementById('removeUpload').addEventListener('click', function() {
+const uploadPreview = document.getElementById('uploadPreview');
+const uploadFileName = document.getElementById('uploadFileName');
+uploadPreview.classList.add('hidden');
+uploadFileName.textContent = '';
+document.getElementById('designImage').src = 'https://readdy.ai/api/search-image?query=simple%2520smiley%2520face%2520logo%252C%2520minimalist%2520design%252C%2520transparent%2520background&width=100&height=100&seq=6&orientation=squarish';
+});
+uploadArea.addEventListener('drop', function(e) {
+e.preventDefault();
+this.classList.remove('border-primary');
+const file = e.dataTransfer.files[0];
+handleFileUpload(file);
+});
+customDesignUpload.addEventListener('change', function(e) {
+const file = e.target.files[0];
+handleFileUpload(file);
+});
+function handleFileUpload(file) {
+if (!file) return;
+if (file.size > 5 * 1024 * 1024) {
+showNotification('Le fichier est trop volumineux (max 5MB)', 'error');
+return;
+}
+if (!['image/png', 'image/jpeg', 'image/svg+xml'].includes(file.type)) {
+showNotification('Format de fichier non supporté', 'error');
+return;
+}
+const uploadArea = document.getElementById('uploadArea');
+const uploadSpinner = document.getElementById('uploadSpinner');
+const uploadText = document.getElementById('uploadText');
+const uploadPreview = document.getElementById('uploadPreview');
+const uploadFileName = document.getElementById('uploadFileName');
+const uploadProgress = document.getElementById('uploadProgress');
+const uploadProgressBar = document.getElementById('uploadProgressBar');
+const previewImg = uploadPreview.querySelector('img');
+uploadSpinner.classList.remove('hidden');
+uploadText.classList.add('opacity-50');
+uploadProgress.classList.remove('hidden');
+let progress = 0;
+const progressInterval = setInterval(() => {
+progress += 10;
+uploadProgressBar.style.width = `${progress}%`;
+if (progress >= 100) {
+clearInterval(progressInterval);
+setTimeout(() => {
+uploadProgress.classList.add('hidden');
+}, 300);
+}
+}, 100);
+const reader = new FileReader();
+reader.onload = function(event) {
+setTimeout(() => {
+const designImage = document.getElementById('designImage');
+designImage.src = event.target.result;
+previewImg.src = event.target.result;
+uploadFileName.textContent = file.name;
+uploadSpinner.classList.add('hidden');
+uploadText.classList.remove('opacity-50');
+uploadPreview.classList.remove('hidden');
+showNotification('Design téléchargé avec succès');
+}, 800);
+};
+reader.onerror = function() {
+uploadSpinner.classList.add('hidden');
+uploadText.classList.remove('opacity-50');
+uploadProgress.classList.add('hidden');
+showNotification('Erreur lors du téléchargement', 'error');
+};
+reader.readAsDataURL(file);
+}
+// Notification function
+function showConfirmDialog(message, onConfirm) {
+const dialog = document.createElement('div');
+dialog.className = 'fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center';
+dialog.innerHTML = `
+<div class="bg-white rounded-lg w-[300px] mx-4 overflow-hidden">
+<div class="p-4">
+<p class="text-sm text-gray-700">${message}</p>
+</div>
+<div class="flex border-t border-gray-100">
+<button class="flex-1 py-3 text-sm text-gray-600 hover:bg-gray-50 cancel-btn">Annuler</button>
+<button class="flex-1 py-3 text-sm text-red-500 hover:bg-red-50 border-l border-gray-100 confirm-btn">Confirmer la suppression</button>
+</div>
+</div>
+`;
+document.body.appendChild(dialog);
+dialog.querySelector('.cancel-btn').addEventListener('click', () => {
+dialog.remove();
+});
+dialog.querySelector('.confirm-btn').addEventListener('click', () => {
+onConfirm();
+dialog.remove();
+});
+dialog.addEventListener('click', (e) => {
+if (e.target === dialog) {
+dialog.remove();
+}
+});
+}
+function showNotification(message, type = 'success') {
+const notification = document.createElement('div');
+notification.className = `fixed top-20 left-1/2 transform -translate-x-1/2 px-4 py-2 rounded-lg shadow-lg z-50 ${type === 'success' ? 'bg-green-500' : 'bg-red-500'} text-white text-sm`;
+notification.textContent = message;
+document.body.appendChild(notification);
+setTimeout(() => {
+notification.classList.add('opacity-0', 'transition-opacity', 'duration-300');
+setTimeout(() => notification.remove(), 300);
+}, 2000);
+}
+// Initialize with a sample element in the list
+const initialElement = document.createElement('div');
+initialElement.className = 'flex items-center justify-between py-2 border-t border-gray-100';
+initialElement.innerHTML = `
+<div class="flex items-center">
+<div class="w-8 h-8 bg-gray-100 rounded flex items-center justify-center mr-2">
+<i class="ri-image-line text-gray-600"></i>
+</div>
+<div>
+<p class="text-xs font-medium">Smiley</p>
+<p class="text-xs text-gray-500">Image principale</p>
+</div>
+</div>
+<div class="flex space-x-1">
+<button class="w-6 h-6 flex items-center justify-center bg-gray-100 rounded-full text-gray-600 cursor-pointer" id="mainElementEditBtn">
+<i class="ri-edit-line text-xs"></i>
+</button>
+<button class="w-6 h-6 flex items-center justify-center bg-gray-100 rounded-full text-red-500 cursor-pointer delete-element" data-id="${elementCounter}">
+<i class="ri-delete-bin-line text-xs"></i>
+</button>
+</div>
+`;
+elementsList.appendChild(initialElement);
+});
+</script>
+<script>
+// Modal functionality
+document.addEventListener('DOMContentLoaded', function() {
+const editMainDesignBtn = document.getElementById('editMainDesignBtn');
+const mainElementEditBtn = document.getElementById('mainElementEditBtn');
+const editDesignModal = document.getElementById('editDesignModal');
+const closeEditModal = document.getElementById('closeEditModal');
+const cancelEditModal = document.getElementById('cancelEditModal');
+const applyEditModal = document.getElementById('applyEditModal');
+const modalDesignPreview = document.getElementById('modalDesignPreview');
+const modalSizeSlider = document.getElementById('modalSizeSlider');
+const modalRotationSlider = document.getElementById('modalRotationSlider');
+const modalImageUpload = document.getElementById('modalImageUpload');
+const modalUploadArea = document.getElementById('modalUploadArea');
+const mainDesign = document.getElementById('mainDesign');
+const designImage = document.getElementById('designImage');
+let currentEffect = 'none';
+let tempDesignState = {};
+if (mainElementEditBtn) {
+mainElementEditBtn.addEventListener('click', function(e) {
+e.preventDefault();
+e.stopPropagation();
+openModal();
+});
+}
+function openModal() {
+editDesignModal.classList.remove('hidden');
+modalDesignPreview.src = designImage.src;
+modalSizeSlider.value = parseInt(mainDesign.style.width) || 100;
+modalRotationSlider.value = currentRotation || 0;
+// Store current state
+tempDesignState = {
+src: designImage.src,
+size: parseInt(mainDesign.style.width) || 100,
+rotation: currentRotation || 0,
+effect: currentEffect
+};
+}
+function closeModal() {
+editDesignModal.classList.add('hidden');
+}
+function applyChanges() {
+designImage.src = modalDesignPreview.src;
+mainDesign.style.width = `${modalSizeSlider.value}px`;
+mainDesign.style.height = `${modalSizeSlider.value}px`;
+currentRotation = parseInt(modalRotationSlider.value);
+mainDesign.style.transform = `translate(calc(-50% + ${xOffset}px), calc(-50% + ${yOffset}px)) rotate(${currentRotation}deg)`;
+// Apply effect
+designImage.style.filter = currentEffect !== 'none' ? `${currentEffect}(100%)` : 'none';
+closeModal();
+showNotification('Modifications appliquées avec succès');
+}
+editMainDesignBtn.addEventListener('click', openModal);
+mainElementEditBtn.addEventListener('click', openModal);
+closeEditModal.addEventListener('click', closeModal);
+cancelEditModal.addEventListener('click', () => {
+// Restore previous state
+modalDesignPreview.src = tempDesignState.src;
+modalSizeSlider.value = tempDesignState.size;
+modalRotationSlider.value = tempDesignState.rotation;
+currentEffect = tempDesignState.effect;
+closeModal();
+});
+applyEditModal.addEventListener('click', applyChanges);
+// Modal sliders
+modalSizeSlider.addEventListener('input', function() {
+modalDesignPreview.style.width = `${this.value}px`;
+modalDesignPreview.style.height = `${this.value}px`;
+});
+modalRotationSlider.addEventListener('input', function() {
+modalDesignPreview.style.transform = `rotate(${this.value}deg)`;
+});
+// Effect buttons
+document.querySelectorAll('[data-effect]').forEach(button => {
+button.addEventListener('click', function() {
+const effect = this.dataset.effect;
+currentEffect = effect;
+modalDesignPreview.style.filter = effect !== 'none' ? `${effect}(100%)` : 'none';
+// Update button styles
+document.querySelectorAll('[data-effect]').forEach(btn => {
+btn.classList.remove('border-primary', 'text-primary');
+});
+this.classList.add('border-primary', 'text-primary');
+});
+});
+// Modal image upload
+modalUploadArea.addEventListener('click', () => modalImageUpload.click());
+modalImageUpload.addEventListener('change', function(e) {
+const file = e.target.files[0];
+if (file) {
+const reader = new FileReader();
+reader.onload = function(event) {
+modalDesignPreview.src = event.target.result;
+};
+reader.readAsDataURL(file);
+}
+});
+// Close modal when clicking outside
+editDesignModal.addEventListener('click', function(e) {
+if (e.target === this) {
+closeModal();
+}
+});
+});
+</script>
+</body>
+</html>

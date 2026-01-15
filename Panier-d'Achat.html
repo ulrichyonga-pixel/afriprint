@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Panier - AfriPrint</title>
+<script src="https://cdn.tailwindcss.com/3.4.16"></script>
+<script>tailwind.config={theme:{extend:{colors:{primary:'#FF6B00',secondary:'#4ECDC4'},borderRadius:{'none':'0px','sm':'4px',DEFAULT:'8px','md':'12px','lg':'16px','xl':'20px','2xl':'24px','3xl':'32px','full':'9999px','button':'8px'}}}}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.6.0/remixicon.min.css">
+<style>
+:where([class^="ri-"])::before { content: "\f3c2"; }
+body {
+font-family: 'Montserrat', sans-serif;
+}
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+-webkit-appearance: none;
+margin: 0;
+}
+</style>
+</head>
+<body class="bg-gray-50">
+<!-- Nav Bar -->
+<nav class="fixed top-0 w-full bg-white shadow-md z-50 px-4 py-3 flex items-center justify-between">
+<div class="flex items-center">
+<a href="https://readdy.ai/home/2f3c8e55-ee0b-4f26-8c37-97c30ad562b4/facb4230-e79c-4a35-9353-ce4e265162fe" data-readdy="true" class="flex items-center">
+<h1 class="text-xl font-['Pacifico'] text-primary">AfriPrint</h1>
+</a>
+</div>
+<div class="flex items-center space-x-3">
+<div class="w-8 h-8 flex items-center justify-center cursor-pointer">
+<i class="ri-search-line text-gray-600"></i>
+</div>
+<div class="w-8 h-8 flex items-center justify-center cursor-pointer">
+<i class="ri-shopping-cart-line text-primary"></i>
+</div>
+</div>
+</nav>
+<!-- Main Content -->
+<main class="pt-16 pb-20 px-4 bg-gray-50 min-h-screen">
+<h1 class="text-xl font-semibold mb-4">Mon Panier</h1>
+<div id="cartContent">
+<!-- Cart Item -->
+<div class="mb-4 bg-white rounded-lg p-4 shadow-sm">
+<div class="flex items-start">
+<div class="w-24 h-24 bg-gray-100 rounded-md overflow-hidden mr-3">
+<img src="https://readdy.ai/api/search-image?query=white%2520t-shirt%2520mockup%2520with%2520smiley%2520face%2520logo%2520on%2520chest%252C%2520front%2520view%252C%2520professional%2520product%2520photography%252C%2520clean%2520background%252C%2520high%2520quality%252C%2520detailed%2520fabric%2520texture&width=96&height=96&seq=1&orientation=squarish" alt="T-shirt personnalisé" class="w-full h-full object-cover">
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-start">
+<h2 class="text-base font-medium">T-shirt Premium</h2>
+<button class="text-gray-400 hover:text-gray-600 cursor-pointer" id="removeItem">
+<i class="ri-delete-bin-line"></i>
+</button>
+</div>
+<p class="text-xs text-gray-500 mb-2">100% coton bio</p>
+<div class="flex items-center mb-2">
+<div class="w-3 h-3 bg-white border border-gray-300 rounded-full mr-1"></div>
+<p class="text-xs text-gray-500 mr-3">Blanc</p>
+<p class="text-xs text-gray-500">Taille: M</p>
+</div>
+<a href="https://readdy.ai/home/2f3c8e55-ee0b-4f26-8c37-97c30ad562b4/facb4230-e79c-4a35-9353-ce4e265162fe" data-readdy="true" class="text-xs text-primary cursor-pointer inline-block mb-3">
+Modifier
+</a>
+<div class="flex justify-between items-center">
+<div class="flex items-center border border-gray-200 rounded-lg">
+<button class="w-8 h-8 flex items-center justify-center text-gray-600 cursor-pointer" id="decreaseQuantity">
+<i class="ri-subtract-line"></i>
+</button>
+<input type="number" value="1" min="1" class="w-8 h-8 text-center border-none text-sm focus:outline-none" id="quantityInput">
+<button class="w-8 h-8 flex items-center justify-center text-gray-600 cursor-pointer" id="increaseQuantity">
+<i class="ri-add-line"></i>
+</button>
+</div>
+<p class="text-base font-medium">15 000 FCFA</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Promo Code -->
+<div class="mb-4 bg-white rounded-lg p-4 shadow-sm">
+<h2 class="text-base font-medium mb-3">Code promo</h2>
+<div class="flex items-center">
+<input type="text" placeholder="Entrez votre code" class="flex-1 px-3 py-2 border border-gray-300 rounded-l-button text-sm focus:outline-none">
+<button class="px-4 py-2 bg-primary text-white rounded-r-button text-sm cursor-pointer !rounded-button">
+Appliquer
+</button>
+</div>
+<div id="promoSuccess" class="hidden mt-2 text-xs text-green-600 flex items-center">
+<i class="ri-check-line mr-1"></i> Code "BIENVENUE10" appliqué : -10%
+</div>
+</div>
+<!-- Order Summary -->
+<div class="mb-6 bg-white rounded-lg p-4 shadow-sm">
+<h2 class="text-base font-medium mb-3">Récapitulatif</h2>
+<div class="space-y-3">
+<div class="flex justify-between items-center pb-2">
+<p class="text-sm text-gray-600">Sous-total (1 article)</p>
+<p class="text-sm font-medium" id="subtotalPrice">15 000 FCFA</p>
+</div>
+<div class="flex justify-between items-center pb-2">
+<p class="text-sm text-gray-600">Frais de livraison</p>
+<p class="text-sm font-medium" id="deliveryPrice">3 000 FCFA</p>
+</div>
+<div class="flex justify-between items-center pb-2 hidden" id="discountRow">
+<p class="text-sm text-gray-600">Réduction</p>
+<p class="text-sm font-medium text-green-600" id="discountPrice">-1 500 FCFA</p>
+</div>
+<div class="pt-2 border-t border-gray-200">
+<div class="flex justify-between items-center">
+<p class="text-base font-semibold">Total</p>
+<p class="text-lg font-bold text-primary" id="totalPrice">18 000 FCFA</p>
+</div>
+<p class="text-xs text-gray-500 text-right">TVA incluse</p>
+</div>
+</div>
+</div>
+<!-- Action Buttons -->
+<div class="flex space-x-3">
+<a href="https://readdy.ai/home/2f3c8e55-ee0b-4f26-8c37-97c30ad562b4/facb4230-e79c-4a35-9353-ce4e265162fe" data-readdy="true" class="w-1/2 py-3 bg-white border border-gray-300 text-gray-700 rounded-button cursor-pointer flex items-center justify-center no-underline !rounded-button">
+<i class="ri-arrow-left-s-line mr-1"></i> Continuer mes achats
+</a>
+<button class="w-1/2 py-3 bg-primary text-white rounded-button cursor-pointer flex items-center justify-center !rounded-button" id="checkoutBtn">
+Passer commande <i class="ri-arrow-right-s-line ml-1"></i>
+</button>
+</div>
+</div>
+<!-- Empty Cart State (Hidden by default) -->
+<div id="emptyCart" class="hidden flex flex-col items-center justify-center py-12">
+<div class="w-32 h-32 mb-6 flex items-center justify-center">
+<i class="ri-shopping-cart-line text-gray-300 text-6xl"></i>
+</div>
+<h2 class="text-xl font-medium text-gray-700 mb-2">Votre panier est vide</h2>
+<p class="text-sm text-gray-500 mb-6 text-center">Ajoutez des articles à votre panier pour commencer vos achats</p>
+<a href="https://readdy.ai/home/2f3c8e55-ee0b-4f26-8c37-97c30ad562b4/facb4230-e79c-4a35-9353-ce4e265162fe" data-readdy="true" class="px-6 py-3 bg-primary text-white rounded-button cursor-pointer !rounded-button">
+Commencer les achats
+</a>
+</div>
+</main>
+<!-- Remove Item Confirmation Modal -->
+<div id="removeItemModal" class="fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center hidden">
+<div class="bg-white rounded-lg w-11/12 max-w-md p-4">
+<h3 class="text-lg font-medium mb-3">Supprimer l'article</h3>
+<p class="text-sm text-gray-600 mb-4">Êtes-vous sûr de vouloir supprimer cet article de votre panier ?</p>
+<div class="flex space-x-3">
+<button class="w-1/2 py-2 bg-white border border-gray-300 text-gray-700 rounded-button text-sm cursor-pointer !rounded-button" id="cancelRemove">
+Annuler
+</button>
+<button class="w-1/2 py-2 bg-red-500 text-white rounded-button text-sm cursor-pointer !rounded-button" id="confirmRemove">
+Supprimer
+</button>
+</div>
+</div>
+</div>
+<!-- Checkout Modal -->
+<div id="checkoutModal" class="fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center hidden">
+<div class="bg-white rounded-lg w-11/12 max-w-md p-4">
+<div class="flex justify-between items-center mb-4">
+<h3 class="text-lg font-medium">Finaliser votre commande</h3>
+<button class="text-gray-500 hover:text-gray-700 cursor-pointer" id="closeCheckoutModal">
+<i class="ri-close-line text-xl"></i>
+</button>
+</div>
+<div class="mb-4">
+<p class="text-sm text-gray-600 mb-2">Pour finaliser votre commande, veuillez sélectionner votre mode de paiement :</p>
+<div class="space-y-2">
+<div class="border border-gray-200 rounded-lg p-3 cursor-pointer flex items-center payment-option">
+<div class="w-6 h-6 flex items-center justify-center mr-3">
+<i class="ri-bank-card-line text-primary"></i>
+</div>
+<span class="text-sm">Carte bancaire</span>
+</div>
+<div class="border border-gray-200 rounded-lg p-3 cursor-pointer flex items-center payment-option">
+<div class="w-6 h-6 flex items-center justify-center mr-3">
+<i class="ri-money-dollar-circle-line text-primary"></i>
+</div>
+<span class="text-sm">Wave</span>
+</div>
+<div class="border border-gray-200 rounded-lg p-3 cursor-pointer flex items-center payment-option">
+<div class="w-6 h-6 flex items-center justify-center mr-3">
+<i class="ri-money-dollar-circle-line text-primary"></i>
+</div>
+<span class="text-sm">Orange Money</span>
+</div>
+</div>
+</div>
+<button class="w-full py-3 bg-primary text-white rounded-button text-sm cursor-pointer !rounded-button" id="proceedPayment">
+Procéder au paiement
+</button>
+</div>
+</div>
+<!-- Order Confirmation Modal -->
+<div id="orderConfirmationModal" class="fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center hidden">
+<div class="bg-white rounded-lg w-11/12 max-w-md p-4">
+<div class="flex flex-col items-center mb-4">
+<div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mb-3">
+<i class="ri-check-line text-green-500 text-3xl"></i>
+</div>
+<h3 class="text-lg font-medium text-center">Commande confirmée</h3>
+<p class="text-sm text-gray-500 text-center mt-1">Votre commande a été confirmée et sera expédiée prochainement</p>
+</div>
+<div class="bg-gray-50 rounded-lg p-3 mb-4">
+<p class="text-xs text-gray-500 mb-1">Numéro de commande</p>
+<p class="text-sm font-medium">#AF2505172025</p>
+</div>
+<div class="flex flex-col space-y-2">
+<button class="w-full py-3 bg-primary text-white rounded-button text-sm cursor-pointer !rounded-button" id="backToHome">
+Retour à l'accueil
+</button>
+</div>
+</div>
+</div>
+<!-- Tab Bar -->
+<div class="fixed bottom-0 w-full bg-white border-t border-gray-200 px-2 py-1 flex justify-between z-40">
+<a href="#" class="flex flex-col items-center justify-center w-1/5 py-1 cursor-pointer">
+<div class="w-6 h-6 flex items-center justify-center">
+<i class="ri-home-line text-gray-500"></i>
+</div>
+<span class="text-xs text-gray-500">Accueil</span>
+</a>
+<a href="#" class="flex flex-col items-center justify-center w-1/5 py-1 cursor-pointer">
+<div class="w-6 h-6 flex items-center justify-center">
+<i class="ri-t-shirt-line text-gray-500"></i>
+</div>
+<span class="text-xs text-gray-500">Produits</span>
+</a>
+<a href="https://readdy.ai/home/2f3c8e55-ee0b-4f26-8c37-97c30ad562b4/facb4230-e79c-4a35-9353-ce4e265162fe" data-readdy="true" class="flex flex-col items-center justify-center w-1/5 py-1 cursor-pointer">
+<div class="w-6 h-6 flex items-center justify-center">
+<i class="ri-palette-line text-gray-500"></i>
+</div>
+<span class="text-xs text-gray-500">Design</span>
+</a>
+<a href="#" class="flex flex-col items-center justify-center w-1/5 py-1 cursor-pointer">
+<div class="w-6 h-6 flex items-center justify-center">
+<i class="ri-shopping-cart-fill text-primary"></i>
+</div>
+<span class="text-xs text-primary">Panier</span>
+</a>
+<a href="https://readdy.ai/home/2f3c8e55-ee0b-4f26-8c37-97c30ad562b4/28665fc9-2afb-4409-87f1-19de3c2e615e" data-readdy="true" class="flex flex-col items-center justify-center w-1/5 py-1 cursor-pointer">
+<div class="w-6 h-6 flex items-center justify-center">
+<i class="ri-user-line text-gray-500"></i>
+</div>
+<span class="text-xs text-gray-500">Compte</span>
+</a>
+</div>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+// Quantity adjustment
+const decreaseBtn = document.getElementById('decreaseQuantity');
+const increaseBtn = document.getElementById('increaseQuantity');
+const quantityInput = document.getElementById('quantityInput');
+decreaseBtn.addEventListener('click', function() {
+let quantity = parseInt(quantityInput.value);
+if (quantity > 1) {
+quantity--;
+quantityInput.value = quantity;
+updatePrices(quantity);
+}
+});
+increaseBtn.addEventListener('click', function() {
+let quantity = parseInt(quantityInput.value);
+quantity++;
+quantityInput.value = quantity;
+updatePrices(quantity);
+});
+quantityInput.addEventListener('change', function() {
+let quantity = parseInt(this.value);
+if (quantity < 1 || isNaN(quantity)) {
+quantity = 1;
+this.value = 1;
+}
+updatePrices(quantity);
+});
+function updatePrices(quantity) {
+const unitPrice = 15000;
+const subtotal = (unitPrice * quantity).toLocaleString('fr-FR');
+document.getElementById('subtotalPrice').textContent = subtotal + ' FCFA';
+// Update delivery price based on subtotal (free shipping over 30000 FCFA)
+let deliveryPrice = 3000;
+if (unitPrice * quantity >= 30000) {
+deliveryPrice = 0;
+document.getElementById('deliveryPrice').textContent = 'Gratuit';
+} else {
+document.getElementById('deliveryPrice').textContent = deliveryPrice.toLocaleString('fr-FR') + ' FCFA';
+}
+// Calculate total with discount if applicable
+let discount = 0;
+if (document.getElementById('discountRow').classList.contains('flex')) {
+discount = unitPrice * quantity * 0.1; // 10% discount
+document.getElementById('discountPrice').textContent = '-' + discount.toLocaleString('fr-FR') + ' FCFA';
+}
+const totalValue = (unitPrice * quantity + deliveryPrice - discount).toLocaleString('fr-FR');
+document.getElementById('totalPrice').textContent = totalValue + ' FCFA';
+}
+// Remove item functionality
+const removeItemBtn = document.getElementById('removeItem');
+const removeItemModal = document.getElementById('removeItemModal');
+const cancelRemoveBtn = document.getElementById('cancelRemove');
+const confirmRemoveBtn = document.getElementById('confirmRemove');
+removeItemBtn.addEventListener('click', function() {
+removeItemModal.classList.remove('hidden');
+});
+cancelRemoveBtn.addEventListener('click', function() {
+removeItemModal.classList.add('hidden');
+});
+confirmRemoveBtn.addEventListener('click', function() {
+removeItemModal.classList.add('hidden');
+document.getElementById('cartContent').classList.add('hidden');
+document.getElementById('emptyCart').classList.remove('hidden');
+});
+// Promo code functionality
+const applyPromoBtn = document.querySelector('.px-4.py-2.bg-primary.text-white.rounded-r-button');
+const promoInput = document.querySelector('input[placeholder="Entrez votre code"]');
+const promoSuccess = document.getElementById('promoSuccess');
+const discountRow = document.getElementById('discountRow');
+applyPromoBtn.addEventListener('click', function() {
+if (promoInput.value.trim().toUpperCase() === 'BIENVENUE10') {
+promoSuccess.classList.remove('hidden');
+discountRow.classList.remove('hidden');
+discountRow.classList.add('flex');
+// Calculate and update discount
+const subtotalText = document.getElementById('subtotalPrice').textContent;
+const subtotalValue = parseFloat(subtotalText.replace(',', '.').replace(' €', ''));
+const discount = subtotalValue * 0.1; // 10% discount
+document.getElementById('discountPrice').textContent = '-' + discount.toFixed(2).replace('.', ',') + ' €';
+// Update total
+const deliveryText = document.getElementById('deliveryPrice').textContent;
+const deliveryValue = deliveryText === 'Gratuit' ? 0 : parseFloat(deliveryText.replace(',', '.').replace(' €', ''));
+const totalValue = (subtotalValue + deliveryValue - discount).toFixed(2).replace('.', ',');
+document.getElementById('totalPrice').textContent = totalValue + ' €';
+// Disable input and button
+promoInput.disabled = true;
+applyPromoBtn.disabled = true;
+applyPromoBtn.classList.add('bg-gray-400');
+} else {
+// Show error message
+promoInput.classList.add('border-red-500');
+setTimeout(() => {
+promoInput.classList.remove('border-red-500');
+}, 2000);
+}
+});
+// Checkout process
+const checkoutBtn = document.getElementById('checkoutBtn');
+const checkoutModal = document.getElementById('checkoutModal');
+const closeCheckoutModal = document.getElementById('closeCheckoutModal');
+const proceedPaymentBtn = document.getElementById('proceedPayment');
+const orderConfirmationModal = document.getElementById('orderConfirmationModal');
+const backToHomeBtn = document.getElementById('backToHome');
+checkoutBtn.addEventListener('click', function() {
+checkoutModal.classList.remove('hidden');
+});
+closeCheckoutModal.addEventListener('click', function() {
+checkoutModal.classList.add('hidden');
+});
+proceedPaymentBtn.addEventListener('click', function() {
+checkoutModal.classList.add('hidden');
+orderConfirmationModal.classList.remove('hidden');
+});
+backToHomeBtn.addEventListener('click', function() {
+orderConfirmationModal.classList.add('hidden');
+window.location.href = "https://readdy.ai/home/2f3c8e55-ee0b-4f26-8c37-97c30ad562b4/facb4230-e79c-4a35-9353-ce4e265162fe";
+});
+// Payment option selection
+const paymentOptions = document.querySelectorAll('.payment-option');
+paymentOptions.forEach(option => {
+option.addEventListener('click', function() {
+paymentOptions.forEach(opt => {
+opt.classList.remove('border-primary', 'bg-orange-50');
+});
+this.classList.add('border-primary', 'bg-orange-50');
+});
+});
+// Close modals when clicking outside
+window.addEventListener('click', function(event) {
+if (event.target === removeItemModal) {
+removeItemModal.classList.add('hidden');
+}
+if (event.target === checkoutModal) {
+checkoutModal.classList.add('hidden');
+}
+if (event.target === orderConfirmationModal) {
+orderConfirmationModal.classList.add('hidden');
+}
+});
+});
+</script>
+</body>
+</html>

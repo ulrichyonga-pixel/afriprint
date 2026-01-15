@@ -1,0 +1,928 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Personnalisez Votre T-shirt</title>
+<script src="https://cdn.tailwindcss.com/3.4.16"></script>
+<script>tailwind.config={theme:{extend:{colors:{primary:'#FF6B00',secondary:'#4ECDC4'},borderRadius:{'none':'0px','sm':'4px',DEFAULT:'8px','md':'12px','lg':'16px','xl':'20px','2xl':'24px','3xl':'32px','full':'9999px','button':'8px'}}}}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.6.0/remixicon.min.css">
+.tshirt-preview {
+position: relative;
+width: 100%;
+height: 250px;
+}
+.design-overlay {
+position: absolute;
+top: 50%;
+left: 50%;
+transform: translate(-50%, -50%);
+width: 100px;
+height: 100px;
+cursor: move;
+z-index: 10;
+}
+input[type="range"]::-webkit-slider-thumb {
+-webkit-appearance: none;
+appearance: none;
+width: 20px;
+height: 20px;
+border-radius: 50%;
+background: #FF8C00;
+cursor: pointer;
+}
+.progress-step {
+position: relative;
+}
+.progress-step::after {
+content: "";
+position: absolute;
+top: 50%;
+left: 100%;
+width: 100%;
+height: 2px;
+background-color: #e5e7eb;
+transform: translateY(-50%);
+}
+.progress-step:last-child::after {
+display: none;
+}
+.progress-step.active .step-number {
+background-color: #FF8C00;
+color: white;
+}
+.progress-step.completed .step-number {
+background-color: #4ECDC4;
+color: white;
+}
+</style>
+=======
+<style>
+:where([class^="ri-"])::before { content: "\f3c2"; }
+body {
+font-family: 'Montserrat', sans-serif;
+}
+.size-option {
+transition: all 0.2s ease-in-out;
+}
+#sizeQuantityContent {
+max-height: 0;
+overflow: hidden;
+transition: max-height 0.3s ease-in-out;
+}
+#sizeQuantityContent.expanded {
+max-height: 1000px;
+}
+#toggleArrow {
+transition: transform 0.3s ease-in-out;
+}
+.size-option.selected {
+animation: selectSize 0.3s ease-out;
+}
+@keyframes selectSize {
+0% { transform: scale(0.95); }
+50% { transform: scale(1.05); }
+100% { transform: scale(1); }
+}
+.size-option-selected {
+animation: sizeSelected 0.3s ease-out;
+}
+@keyframes sizeSelected {
+0% { transform: scale(1); }
+50% { transform: scale(1.1); }
+100% { transform: scale(1); }
+}
+.animate-fade-in {
+animation: fadeIn 0.3s ease-in;
+}
+.animate-fade-out {
+animation: fadeOut 0.3s ease-out;
+}
+@keyframes fadeIn {
+from { opacity: 0; transform: translateY(-10px); }
+to { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeOut {
+from { opacity: 1; transform: translateY(0); }
+to { opacity: 0; transform: translateY(-10px); }
+}
+</style>
+=======
+.tshirt-preview {
+position: relative;
+width: 100%;
+height: 250px;
+}
+.design-overlay {
+position: absolute;
+top: 50%;
+left: 50%;
+transform: translate(-50%, -50%);
+width: 100px;
+height: 100px;
+cursor: move;
+z-index: 10;
+}
+input[type="range"]::-webkit-slider-thumb {
+-webkit-appearance: none;
+appearance: none;
+width: 20px;
+height: 20px;
+border-radius: 50%;
+background: #FF8C00;
+cursor: pointer;
+}
+.progress-step {
+position: relative;
+}
+.progress-step::after {
+content: "";
+position: absolute;
+top: 50%;
+left: 100%;
+width: 100%;
+height: 2px;
+background-color: #e5e7eb;
+transform: translateY(-50%);
+}
+.progress-step:last-child::after {
+display: none;
+}
+.progress-step.active .step-number {
+background-color: #FF8C00;
+color: white;
+}
+.progress-step.completed .step-number {
+background-color: #4ECDC4;
+color: white;
+}
+</style>
+</head>
+<body class="bg-gray-50">
+<!-- Nav Bar -->
+<nav class="fixed top-0 w-full bg-white shadow-md z-50 px-4 py-3 flex items-center justify-between">
+<div class="flex items-center">
+<h1 class="text-xl font-['Pacifico'] text-primary">AfriPrint</h1>
+</div>
+<div class="flex items-center space-x-3">
+<div class="w-8 h-8 flex items-center justify-center">
+<i class="ri-search-line text-gray-600"></i>
+</div>
+<div class="w-8 h-8 flex items-center justify-center">
+<i class="ri-shopping-cart-line text-gray-600"></i>
+</div>
+</div>
+</nav>
+<!-- Main Content -->
+<main class="pt-16 pb-20 px-4 bg-gray-50 min-h-screen">
+<div class="flex justify-between items-center mb-6">
+<div class="progress-step active flex flex-col items-center w-1/3">
+<div class="step-number w-6 h-6 rounded-full bg-primary text-white flex items-center justify-center text-xs mb-1">1</div>
+<span class="text-xs">Modèle</span>
+</div>
+<div class="progress-step flex flex-col items-center w-1/3">
+<div class="step-number w-6 h-6 rounded-full bg-gray-200 text-gray-600 flex items-center justify-center text-xs mb-1">2</div>
+<span class="text-xs">Design</span>
+</div>
+<div class="progress-step flex flex-col items-center w-1/3">
+<div class="step-number w-6 h-6 rounded-full bg-gray-200 text-gray-600 flex items-center justify-center text-xs mb-1">3</div>
+<span class="text-xs">Validation</span>
+</div>
+</div>
+<h1 class="text-xl font-semibold mb-4">Personnalisez Votre Produit</h1>
+<!-- Product Selection -->
+<div class="mb-6">
+<h2 class="text-base font-medium mb-3">Choisissez votre modèle</h2>
+<div class="flex overflow-x-auto pb-2 space-x-3 no-scrollbar">
+<div class="product-option min-w-[110px] cursor-pointer bg-white p-2 rounded shadow-sm" id="basicTshirtOption">
+<img src="https://readdy.ai/api/search-image?query=simple%20white%20t-shirt%20on%20transparent%20background%2C%20product%20photography%2C%20centered%2C%20high%20quality&width=100&height=100&seq=1&orientation=squarish" alt="T-shirt Simple" class="w-full h-auto mb-2" id="basicTshirtImg">
+<p class="text-xs font-medium">T-shirt Simple</p>
+<p class="text-xs text-gray-600">2 000 FCFA</p>
+</div>
+<div class="product-option min-w-[110px] cursor-pointer bg-white p-2 rounded shadow-sm" id="premiumTshirtOption">
+<img src="https://readdy.ai/api/search-image?query=premium%20black%20t-shirt%20on%20transparent%20background%2C%20product%20photography%2C%20centered%2C%20high%20quality&width=100&height=100&seq=2&orientation=squarish" alt="T-shirt Premium" class="w-full h-auto mb-2">
+<p class="text-xs font-medium">T-shirt Premium</p>
+<p class="text-xs text-gray-600">3 000 FCFA</p>
+</div>
+<div class="product-option min-w-[110px] cursor-pointer bg-white p-2 rounded shadow-sm border-2 border-primary" id="poloOption">
+<img src="https://readdy.ai/api/search-image?query=classic%20polo%20shirt%20on%20transparent%20background%2C%20product%20photography%2C%20centered%2C%20high%20quality&width=100&height=100&seq=3&orientation=squarish" alt="Polo Classic" class="w-full h-auto mb-2">
+<p class="text-xs font-medium">Polo Classic</p>
+<p class="text-xs text-primary">4 500 FCFA</p>
+</div>
+<div class="product-option min-w-[110px] cursor-pointer bg-white p-2 rounded shadow-sm" id="mugOption">
+<img src="https://readdy.ai/api/search-image?query=white%20ceramic%20coffee%20mug%20on%20transparent%20background%2C%20product%20photography%2C%20centered%2C%20high%20quality&width=100&height=100&seq=4&orientation=squarish" alt="Mug Céramique" class="w-full h-auto mb-2">
+<p class="text-xs font-medium">Mug Céramique</p>
+<p class="text-xs text-gray-600">3 500 FCFA</p>
+</div>
+</div>
+</div>
+<!-- Color Selection -->
+<div class="mb-6">
+<h2 class="text-base font-medium mb-3">Couleur</h2>
+<div class="flex space-x-3">
+<div class="color-option w-8 h-8 rounded-full bg-white border-2 border-primary cursor-pointer flex items-center justify-center">
+<div class="w-6 h-6 rounded-full bg-white"></div>
+</div>
+<div class="color-option w-8 h-8 rounded-full bg-black cursor-pointer"></div>
+<div class="color-option w-8 h-8 rounded-full bg-gray-500 cursor-pointer"></div>
+<div class="color-option w-8 h-8 rounded-full bg-blue-500 cursor-pointer"></div>
+<div class="color-option w-8 h-8 rounded-full bg-red-500 cursor-pointer"></div>
+<div class="color-option w-8 h-8 rounded-full bg-green-500 cursor-pointer"></div>
+<div class="color-option w-8 h-8 rounded-full bg-orange-500 cursor-pointer"></div>
+</div>
+</div>
+<!-- Printing Technique Selection -->
+<div class="mb-6" id="printingTechniques">
+<h2 class="text-base font-medium mb-3">Type d'impression</h2>
+<div class="grid grid-cols-2 gap-3">
+<div class="printing-option cursor-pointer bg-primary text-white p-3 rounded-button flex items-center justify-between" id="dtf-option">
+<div class="flex items-center">
+<div class="w-8 h-8 flex items-center justify-center">
+<i class="ri-printer-line"></i>
+</div>
+<div>
+<p class="text-sm font-medium">DTF</p>
+<p class="text-xs opacity-75">Digital Transfer Film</p>
+</div>
+</div>
+<p class="text-xs">+0 FCFA</p>
+</div>
+<div class="printing-option cursor-pointer bg-white border border-gray-300 text-gray-700 p-3 rounded-button flex items-center justify-between" id="dtg-option">
+<div class="flex items-center">
+<div class="w-8 h-8 flex items-center justify-center">
+<i class="ri-ink-bottle-line"></i>
+</div>
+<div>
+<p class="text-sm font-medium">DTG</p>
+<p class="text-xs opacity-75">Direct to Garment</p>
+</div>
+</div>
+<p class="text-xs">+1000 FCFA</p>
+</div>
+<div class="printing-option cursor-pointer bg-white border border-gray-300 text-gray-700 p-3 rounded-button flex items-center justify-between" id="flocage-option">
+<div class="flex items-center">
+<div class="w-8 h-8 flex items-center justify-center">
+<i class="ri-brush-line"></i>
+</div>
+<div>
+<p class="text-sm font-medium">Flocage</p>
+<p class="text-xs opacity-75">Flock Printing</p>
+</div>
+</div>
+<p class="text-xs">+2000 FCFA</p>
+</div>
+<div class="printing-option cursor-pointer bg-white border border-gray-300 text-gray-700 p-3 rounded-button flex items-center justify-between" id="broderie-option">
+<div class="flex items-center">
+<div class="w-8 h-8 flex items-center justify-center">
+<i class="ri-scissors-line"></i>
+</div>
+<div>
+<p class="text-sm font-medium">Broderie</p>
+<p class="text-xs opacity-75">Embroidery</p>
+</div>
+</div>
+<p class="text-xs">+3000 FCFA</p>
+</div>
+</div>
+</div>
+<!-- Size and Quantity Selection -->
+<div class="mb-6">
+<div class="flex justify-between items-center p-3 bg-white rounded-lg shadow-sm cursor-pointer" id="sizeQuantityHeader">
+<h2 class="text-base font-medium">Tailles et Quantités</h2>
+<div class="flex items-center space-x-3">
+<button class="text-xs text-primary cursor-pointer flex items-center">
+<i class="ri-ruler-line mr-1"></i> Guide des tailles
+</button>
+<i class="ri-arrow-down-s-line transition-transform duration-300" id="toggleArrow"></i>
+</div>
+</div>
+<div class="space-y-3 hidden transition-all duration-300 ease-in-out mt-3" id="sizeQuantityContent">
+<div class="size-quantity-row bg-white p-3 rounded-lg shadow-sm">
+<div class="flex justify-between items-center mb-2">
+<span class="text-sm font-medium">XS</span>
+<div class="flex items-center space-x-2">
+<span class="text-xs text-gray-500">Prix: 13 000 FCFA</span>
+<div class="flex items-center border border-gray-300 rounded-button overflow-hidden">
+<button class="w-8 h-8 flex items-center justify-center bg-gray-100 text-gray-700 cursor-pointer decrease-btn" data-size="xs">
+<i class="ri-subtract-line"></i>
+</button>
+<span class="w-8 h-8 flex items-center justify-center bg-white quantity-display" data-size="xs">0</span>
+<button class="w-8 h-8 flex items-center justify-center bg-gray-100 text-gray-700 cursor-pointer increase-btn" data-size="xs">
+<i class="ri-add-line"></i>
+</button>
+</div>
+</div>
+</div>
+</div>
+<div class="size-quantity-row bg-white p-3 rounded-lg shadow-sm">
+<div class="flex justify-between items-center mb-2">
+<span class="text-sm font-medium">S</span>
+<div class="flex items-center space-x-2">
+<span class="text-xs text-gray-500">Prix: 13 000 FCFA</span>
+<div class="flex items-center border border-gray-300 rounded-button overflow-hidden">
+<button class="w-8 h-8 flex items-center justify-center bg-gray-100 text-gray-700 cursor-pointer decrease-btn" data-size="s">
+<i class="ri-subtract-line"></i>
+</button>
+<span class="w-8 h-8 flex items-center justify-center bg-white quantity-display" data-size="s">0</span>
+<button class="w-8 h-8 flex items-center justify-center bg-gray-100 text-gray-700 cursor-pointer increase-btn" data-size="s">
+<i class="ri-add-line"></i>
+</button>
+</div>
+</div>
+</div>
+</div>
+<div class="size-quantity-row bg-white p-3 rounded-lg shadow-sm border-2 border-primary">
+<div class="flex justify-between items-center mb-2">
+<span class="text-sm font-medium">M</span>
+<div class="flex items-center space-x-2">
+<span class="text-xs text-gray-500">Prix: 13 000 FCFA</span>
+<div class="flex items-center border border-gray-300 rounded-button overflow-hidden">
+<button class="w-8 h-8 flex items-center justify-center bg-gray-100 text-gray-700 cursor-pointer decrease-btn" data-size="m">
+<i class="ri-subtract-line"></i>
+</button>
+<span class="w-8 h-8 flex items-center justify-center bg-white quantity-display" data-size="m">1</span>
+<button class="w-8 h-8 flex items-center justify-center bg-gray-100 text-gray-700 cursor-pointer increase-btn" data-size="m">
+<i class="ri-add-line"></i>
+</button>
+</div>
+</div>
+</div>
+</div>
+<div class="size-quantity-row bg-white p-3 rounded-lg shadow-sm">
+<div class="flex justify-between items-center mb-2">
+<span class="text-sm font-medium">L</span>
+<div class="flex items-center space-x-2">
+<span class="text-xs text-gray-500">Prix: 13 500 FCFA</span>
+<div class="flex items-center border border-gray-300 rounded-button overflow-hidden">
+<button class="w-8 h-8 flex items-center justify-center bg-gray-100 text-gray-700 cursor-pointer decrease-btn" data-size="l">
+<i class="ri-subtract-line"></i>
+</button>
+<span class="w-8 h-8 flex items-center justify-center bg-white quantity-display" data-size="l">0</span>
+<button class="w-8 h-8 flex items-center justify-center bg-gray-100 text-gray-700 cursor-pointer increase-btn" data-size="l">
+<i class="ri-add-line"></i>
+</button>
+</div>
+</div>
+</div>
+</div>
+<div class="size-quantity-row bg-white p-3 rounded-lg shadow-sm">
+<div class="flex justify-between items-center mb-2">
+<span class="text-sm font-medium">XL</span>
+<div class="flex items-center space-x-2">
+<span class="text-xs text-gray-500">Prix: 14 000 FCFA</span>
+<div class="flex items-center border border-gray-300 rounded-button overflow-hidden">
+<button class="w-8 h-8 flex items-center justify-center bg-gray-100 text-gray-700 cursor-pointer decrease-btn" data-size="xl">
+<i class="ri-subtract-line"></i>
+</button>
+<span class="w-8 h-8 flex items-center justify-center bg-white quantity-display" data-size="xl">0</span>
+<button class="w-8 h-8 flex items-center justify-center bg-gray-100 text-gray-700 cursor-pointer increase-btn" data-size="xl">
+<i class="ri-add-line"></i>
+</button>
+</div>
+</div>
+</div>
+</div>
+<div class="size-quantity-row bg-white p-3 rounded-lg shadow-sm">
+<div class="flex justify-between items-center mb-2">
+<span class="text-sm font-medium">XXL</span>
+<div class="flex items-center space-x-2">
+<span class="text-xs text-gray-500">Prix: 14 500 FCFA</span>
+<div class="flex items-center border border-gray-300 rounded-button overflow-hidden">
+<button class="w-8 h-8 flex items-center justify-center bg-gray-100 text-gray-700 cursor-pointer decrease-btn" data-size="xxl">
+<i class="ri-subtract-line"></i>
+</button>
+<span class="w-8 h-8 flex items-center justify-center bg-white quantity-display" data-size="xxl">0</span>
+<button class="w-8 h-8 flex items-center justify-center bg-gray-100 text-gray-700 cursor-pointer increase-btn" data-size="xxl">
+<i class="ri-add-line"></i>
+</button>
+</div>
+</div>
+</div>
+</div>
+<div class="size-quantity-row bg-white p-3 rounded-lg shadow-sm">
+<div class="flex justify-between items-center mb-2">
+<span class="text-sm font-medium">XXXL</span>
+<div class="flex items-center space-x-2">
+<span class="text-xs text-gray-500">Prix: 15 000 FCFA</span>
+<div class="flex items-center border border-gray-300 rounded-button overflow-hidden">
+<button class="w-8 h-8 flex items-center justify-center bg-gray-100 text-gray-700 cursor-pointer decrease-btn" data-size="xxxl">
+<i class="ri-subtract-line"></i>
+</button>
+<span class="w-8 h-8 flex items-center justify-center bg-white quantity-display" data-size="xxxl">0</span>
+<button class="w-8 h-8 flex items-center justify-center bg-gray-100 text-gray-700 cursor-pointer increase-btn" data-size="xxxl">
+<i class="ri-add-line"></i>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="mt-4 bg-white p-4 rounded-lg shadow-sm" id="totalSection">
+<div class="flex justify-between items-center">
+<div>
+<p class="text-sm text-gray-600">Total articles</p>
+<p class="text-lg font-semibold" id="totalQuantity">1</p>
+</div>
+<div class="text-right">
+<p class="text-sm text-gray-600">Total</p>
+<p class="text-lg font-semibold text-primary" id="totalPrice">13 000 FCFA</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Action Buttons -->
+<div class="flex space-x-3">
+<button class="w-1/3 py-3 bg-white border border-gray-300 text-gray-700 rounded-button cursor-pointer flex items-center justify-center">
+<i class="ri-arrow-left-s-line mr-1"></i> Retour
+</button>
+<a href="https://readdy.ai/home/2f3c8e55-ee0b-4f26-8c37-97c30ad562b4/7e5bb8f5-5c62-45da-b6c7-b19a208eb4d6" data-readdy="true" class="w-2/3 py-3 bg-primary text-white rounded-button cursor-pointer flex items-center justify-center no-underline">
+Continuer <i class="ri-arrow-right-s-line ml-1"></i>
+</a>
+</div>
+</main>
+<!-- Tab Bar -->
+<div class="fixed bottom-0 w-full bg-white border-t border-gray-200 px-2 py-1 flex justify-between z-50">
+<a href="#" class="flex flex-col items-center justify-center w-1/5 py-1 cursor-pointer">
+<div class="w-6 h-6 flex items-center justify-center">
+<i class="ri-home-line text-gray-500"></i>
+</div>
+<span class="text-xs text-gray-500">Accueil</span>
+</a>
+<a href="#" class="flex flex-col items-center justify-center w-1/5 py-1 cursor-pointer">
+<div class="w-6 h-6 flex items-center justify-center">
+<i class="ri-t-shirt-line text-primary"></i>
+</div>
+<span class="text-xs text-primary">Produits</span>
+</a>
+<a href="#" class="flex flex-col items-center justify-center w-1/5 py-1 cursor-pointer">
+<div class="w-6 h-6 flex items-center justify-center">
+<i class="ri-palette-line text-gray-500"></i>
+</div>
+<span class="text-xs text-gray-500">Design</span>
+</a>
+<a href="#" class="flex flex-col items-center justify-center w-1/5 py-1 cursor-pointer">
+<div class="w-6 h-6 flex items-center justify-center">
+<i class="ri-shopping-cart-line text-gray-500"></i>
+</div>
+<span class="text-xs text-gray-500">Panier</span>
+</a>
+<a href="#" class="flex flex-col items-center justify-center w-1/5 py-1 cursor-pointer">
+<div class="w-6 h-6 flex items-center justify-center">
+<i class="ri-user-line text-gray-500"></i>
+</div>
+<span class="text-xs text-gray-500">Compte</span>
+</a>
+</div>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+// Text design functionality
+const addTextBtn = document.getElementById('addTextBtn');
+const textInputs = document.getElementById('textInputs');
+addTextBtn.addEventListener('click', function() {
+const newTextGroup = document.createElement('div');
+newTextGroup.className = 'text-input-group';
+newTextGroup.innerHTML = `
+<div class="flex space-x-2 mb-2">
+<input type="text" placeholder="Votre texte ici" class="flex-1 px-3 py-2 border border-gray-300 rounded-button text-sm">
+<button class="w-8 h-8 flex items-center justify-center bg-gray-100 rounded-button">
+<i class="ri-font-size-2 text-gray-600"></i>
+</button>
+<button class="w-8 h-8 flex items-center justify-center bg-gray-100 rounded-button">
+<i class="ri-font-color text-gray-600"></i>
+</button>
+</div>
+<div class="flex space-x-2">
+<select class="flex-1 px-3 py-2 border border-gray-300 rounded-button text-sm bg-white">
+<option value="Montserrat">Montserrat</option>
+<option value="Pacifico">Pacifico</option>
+<option value="Arial">Arial</option>
+<option value="Times">Times New Roman</option>
+</select>
+<button class="w-8 h-8 flex items-center justify-center bg-gray-100 rounded-button">
+<i class="ri-align-center text-gray-600"></i>
+</button>
+<button class="w-8 h-8 flex items-center justify-center bg-gray-100 rounded-button text-red-500 delete-text">
+<i class="ri-delete-bin-line"></i>
+</button>
+</div>
+`;
+const deleteBtn = newTextGroup.querySelector('.delete-text');
+deleteBtn.addEventListener('click', function() {
+newTextGroup.remove();
+});
+textInputs.appendChild(newTextGroup);
+});
+// Size slider functionality
+const sizeSlider = document.getElementById('sizeSlider');
+const designImage = document.getElementById('designImage');
+sizeSlider.addEventListener('input', function() {
+const size = this.value;
+designOverlay.style.width = `${size}px`;
+designOverlay.style.height = `${size}px`;
+});
+// Rotation slider functionality
+const rotationSlider = document.getElementById('rotationSlider');
+rotationSlider.addEventListener('input', function() {
+const rotation = this.value;
+designImage.style.transform = `rotate(${rotation}deg)`;
+});
+// Quantity controls
+const decreaseBtn = document.getElementById('decreaseBtn');
+const increaseBtn = document.getElementById('increaseBtn');
+const quantityDisplay = document.getElementById('quantityDisplay');
+const totalPrice = document.getElementById('totalPrice');
+let quantity = 1;
+let unitPrice = 4500;
+let selectedStyle = 'polo';
+const basicTshirtOption = document.getElementById('basicTshirtOption');
+const premiumTshirtOption = document.getElementById('premiumTshirtOption');
+const poloOption = document.getElementById('poloOption');
+const mugOption = document.getElementById('mugOption');
+basicTshirtOption.addEventListener('click', function() {
+unitPrice = 2000;
+selectedStyle = 'basicTshirt';
+updateProductSelection();
+updateQuantityAndPrice();
+updateProductPreview('white', 'tshirt');
+});
+premiumTshirtOption.addEventListener('click', function() {
+unitPrice = 3000;
+selectedStyle = 'premiumTshirt';
+updateProductSelection();
+updateQuantityAndPrice();
+updateProductPreview('black', 'tshirt');
+});
+poloOption.addEventListener('click', function() {
+unitPrice = 4500;
+selectedStyle = 'polo';
+updateProductSelection();
+updateQuantityAndPrice();
+updateProductPreview('navy', 'polo');
+});
+mugOption.addEventListener('click', function() {
+unitPrice = 3500;
+selectedStyle = 'mug';
+updateProductSelection();
+updateQuantityAndPrice();
+updateProductPreview('white', 'mug');
+});
+function updateProductSelection() {
+basicTshirtOption.classList.remove('border-2', 'border-primary');
+basicTshirtOption.querySelector('p:last-child').classList.remove('text-primary');
+basicTshirtOption.querySelector('p:last-child').classList.add('text-gray-600');
+premiumTshirtOption.classList.remove('border-2', 'border-primary');
+premiumTshirtOption.querySelector('p:last-child').classList.remove('text-primary');
+premiumTshirtOption.querySelector('p:last-child').classList.add('text-gray-600');
+poloOption.classList.remove('border-2', 'border-primary');
+poloOption.querySelector('p:last-child').classList.remove('text-primary');
+poloOption.querySelector('p:last-child').classList.add('text-gray-600');
+mugOption.classList.remove('border-2', 'border-primary');
+mugOption.querySelector('p:last-child').classList.remove('text-primary');
+mugOption.querySelector('p:last-child').classList.add('text-gray-600');
+let selectedOption;
+switch(selectedStyle) {
+case 'basicTshirt':
+selectedOption = basicTshirtOption;
+break;
+case 'premiumTshirt':
+selectedOption = premiumTshirtOption;
+break;
+case 'polo':
+selectedOption = poloOption;
+break;
+case 'mug':
+selectedOption = mugOption;
+break;
+}
+if(selectedOption) {
+selectedOption.classList.add('border-2', 'border-primary');
+selectedOption.querySelector('p:last-child').classList.remove('text-gray-600');
+selectedOption.querySelector('p:last-child').classList.add('text-primary');
+}
+}
+document.addEventListener('DOMContentLoaded', function() {
+const longSleeveOption = document.getElementById('longSleeveOption');
+const longSleeveImg = document.getElementById('longSleeveImg');
+const basicTshirtImg = document.getElementById('basicTshirtImg');
+basicTshirtImg.addEventListener('click', function() {
+unitPrice = 13000;
+selectedStyle = 'basic';
+updateTshirtSelection();
+updateQuantityAndPrice();
+updateTshirtPreview('white', 'basic');
+const feedbackDiv = document.createElement('div');
+feedbackDiv.className = 'fixed top-4 right-4 bg-primary text-white px-4 py-2 rounded shadow-lg z-50 animate-fade-in';
+feedbackDiv.textContent = 'T-shirt Basique sélectionné';
+document.body.appendChild(feedbackDiv);
+setTimeout(() => {
+feedbackDiv.classList.add('animate-fade-out');
+setTimeout(() => feedbackDiv.remove(), 300);
+}, 1500);
+this.classList.add('scale-105');
+setTimeout(() => this.classList.remove('scale-105'), 300);
+});
+longSleeveOption.addEventListener('click', function() {
+unitPrice = 16500;
+selectedStyle = 'longSleeve';
+updateTshirtSelection();
+updateQuantityAndPrice();
+updateTshirtPreview('blue', 'longSleeve');
+const feedbackDiv = document.createElement('div');
+feedbackDiv.className = 'fixed top-4 right-4 bg-primary text-white px-4 py-2 rounded shadow-lg z-50 animate-fade-in';
+feedbackDiv.textContent = 'T-shirt Manches Longues sélectionné';
+document.body.appendChild(feedbackDiv);
+setTimeout(() => {
+feedbackDiv.classList.add('animate-fade-out');
+setTimeout(() => feedbackDiv.remove(), 300);
+}, 1500);
+longSleeveImg.classList.add('scale-105');
+setTimeout(() => longSleeveImg.classList.remove('scale-105'), 300);
+});
+});
+premiumOption.addEventListener('click', function() {
+unitPrice = 19500;
+selectedStyle = 'premium';
+updateTshirtSelection();
+updateQuantityAndPrice();
+updateTshirtPreview('gray', 'premium');
+});
+function updateTshirtSelection() {
+vneckOption.classList.remove('border-2', 'border-primary');
+vneckOption.querySelector('p:last-child').classList.remove('text-primary');
+vneckOption.querySelector('p:last-child').classList.add('text-gray-600');
+basicOption.classList.remove('border-2', 'border-primary');
+basicOption.querySelector('p:last-child').classList.remove('text-primary');
+basicOption.querySelector('p:last-child').classList.add('text-gray-600');
+longSleeveOption.classList.remove('border-2', 'border-primary');
+longSleeveOption.querySelector('p:last-child').classList.remove('text-primary');
+longSleeveOption.querySelector('p:last-child').classList.add('text-gray-600');
+premiumOption.classList.remove('border-2', 'border-primary');
+premiumOption.querySelector('p:last-child').classList.remove('text-primary');
+premiumOption.querySelector('p:last-child').classList.add('text-gray-600');
+if(selectedStyle === 'vneck') {
+vneckOption.classList.add('border-2', 'border-primary');
+vneckOption.querySelector('p:last-child').classList.remove('text-gray-600');
+vneckOption.querySelector('p:last-child').classList.add('text-primary');
+} else if(selectedStyle === 'longSleeve') {
+longSleeveOption.classList.add('border-2', 'border-primary');
+longSleeveOption.querySelector('p:last-child').classList.remove('text-gray-600');
+longSleeveOption.querySelector('p:last-child').classList.add('text-primary');
+} else if(selectedStyle === 'premium') {
+premiumOption.classList.add('border-2', 'border-primary');
+premiumOption.querySelector('p:last-child').classList.remove('text-gray-600');
+premiumOption.querySelector('p:last-child').classList.add('text-primary');
+} else {
+basicOption.classList.add('border-2', 'border-primary');
+basicOption.querySelector('p:last-child').classList.remove('text-gray-600');
+basicOption.querySelector('p:last-child').classList.add('text-primary');
+}
+}
+decreaseBtn.addEventListener('click', function() {
+if (quantity > 1) {
+quantity--;
+updateQuantityAndPrice();
+}
+});
+increaseBtn.addEventListener('click', function() {
+quantity++;
+updateQuantityAndPrice();
+});
+function updateQuantityAndPrice() {
+quantityDisplay.textContent = quantity;
+totalPrice.textContent = (quantity * unitPrice).toLocaleString() + ' FCFA';
+}
+// File upload functionality
+const customDesignUpload = document.getElementById('customDesignUpload');
+customDesignUpload.addEventListener('change', function(e) {
+const file = e.target.files[0];
+if (file) {
+if (file.size > 5 * 1024 * 1024) {
+const errorDiv = document.createElement('div');
+errorDiv.className = 'fixed top-4 right-4 bg-red-500 text-white px-4 py-2 rounded shadow-lg z-50';
+errorDiv.textContent = 'Le fichier est trop volumineux (max 5MB)';
+document.body.appendChild(errorDiv);
+setTimeout(() => errorDiv.remove(), 3000);
+return;
+}
+const reader = new FileReader();
+reader.onload = function(event) {
+designImage.src = event.target.result;
+const successDiv = document.createElement('div');
+successDiv.className = 'fixed top-4 right-4 bg-green-500 text-white px-4 py-2 rounded shadow-lg z-50';
+successDiv.textContent = 'Design téléchargé avec succès';
+document.body.appendChild(successDiv);
+setTimeout(() => successDiv.remove(), 3000);
+};
+reader.readAsDataURL(file);
+}
+});
+// Design thumbnails selection
+const designThumbnails = document.querySelectorAll('.design-thumbnail');
+designThumbnails.forEach(thumbnail => {
+thumbnail.addEventListener('click', function() {
+const imgSrc = this.querySelector('img').src;
+designImage.src = imgSrc;
+});
+});
+// Color selection
+const colorOptions = document.querySelectorAll('.color-option');
+colorOptions.forEach(option => {
+option.addEventListener('click', function() {
+colorOptions.forEach(opt => {
+opt.classList.remove('border-2', 'border-primary');
+const innerDiv = opt.querySelector('div');
+if (innerDiv) {
+innerDiv.classList.remove('border-2', 'border-primary');
+}
+});
+this.classList.add('border-2', 'border-primary');
+const innerDiv = this.querySelector('div');
+if (innerDiv) {
+innerDiv.classList.add('border-2', 'border-primary');
+}
+const color = window.getComputedStyle(innerDiv || this).backgroundColor;
+const colorName = getColorName(color);
+updateTshirtPreview(colorName);
+});
+});
+function getColorName(color) {
+const colors = {
+'rgb(255, 255, 255)': 'white',
+'rgb(0, 0, 0)': 'black',
+'rgb(107, 114, 128)': 'gray',
+'rgb(59, 130, 246)': 'blue',
+'rgb(239, 68, 68)': 'red',
+'rgb(34, 197, 94)': 'green',
+'rgb(249, 115, 22)': 'orange'
+};
+return colors[color] || 'white';
+}
+function updateTshirtPreview(colorName) {
+const tshirtFront = document.getElementById('tshirtFront');
+const tshirtBack = document.getElementById('tshirtBack');
+const timestamp = new Date().getTime();
+tshirtFront.src = `https://readdy.ai/api/search-image?query=$%7BcolorName%7D%20t-shirt%20mockup%20front%20view%20on%20transparent%20background%2C%20clean%20professional%20product%20photography%2C%20centered%2C%20high%20quality&width=200&height=250&seq=${timestamp}&orientation=portrait`;
+tshirtBack.src = `https://readdy.ai/api/search-image?query=$%7BcolorName%7D%20t-shirt%20mockup%20back%20view%20on%20transparent%20background%2C%20clean%20professional%20product%20photography%2C%20centered%2C%20high%20quality&width=200&height=250&seq=${timestamp}&orientation=portrait`;
+}
+// Printing technique selection
+const dtfOption = document.getElementById('dtf-option');
+const flocageOption = document.getElementById('flocage-option');
+let selectedTechnique = 'dtf';
+const techniquePrices = {
+'dtf': 0,
+'flocage': 2000
+};
+function updateTechniquePrice() {
+const basePrice = 13000;
+const techniqueAdjustment = techniquePrices[selectedTechnique];
+unitPrice = basePrice + techniqueAdjustment;
+updateQuantityAndPrice();
+}
+function showTechniqueConfirmation(technique) {
+const feedbackDiv = document.createElement('div');
+feedbackDiv.className = 'fixed top-4 right-4 bg-primary text-white px-4 py-2 rounded shadow-lg z-50 animate-fade-in';
+feedbackDiv.textContent = `Technique ${technique} sélectionnée`;
+document.body.appendChild(feedbackDiv);
+setTimeout(() => {
+feedbackDiv.classList.add('animate-fade-out');
+setTimeout(() => feedbackDiv.remove(), 300);
+}, 1500);
+}
+dtfOption.addEventListener('click', function() {
+flocageOption.classList.remove('bg-primary', 'text-white');
+flocageOption.classList.add('bg-white', 'border', 'border-gray-300', 'text-gray-700');
+dtfOption.classList.remove('bg-white', 'border', 'border-gray-300', 'text-gray-700');
+dtfOption.classList.add('bg-primary', 'text-white');
+selectedTechnique = 'dtf';
+updateTechniquePrice();
+showTechniqueConfirmation('DTF');
+});
+flocageOption.addEventListener('click', function() {
+dtfOption.classList.remove('bg-primary', 'text-white');
+dtfOption.classList.add('bg-white', 'border', 'border-gray-300', 'text-gray-700');
+flocageOption.classList.remove('bg-white', 'border', 'border-gray-300', 'text-gray-700');
+flocageOption.classList.add('bg-primary', 'text-white');
+selectedTechnique = 'flocage';
+updateTechniquePrice();
+showTechniqueConfirmation('Flocage');
+});
+document.addEventListener('DOMContentLoaded', function() {
+let selectedTechnique = 'dtf';
+const techniquePrices = {
+'dtf': 0,
+'dtg': 1000,
+'flocage': 2000,
+'broderie': 3000
+};
+
+function updateTechniquePrice() {
+const techniqueAdjustment = techniquePrices[selectedTechnique] || 0;
+unitPrice = basePrice + techniqueAdjustment;
+updateQuantityAndPrice();
+}
+
+const printingOptions = document.querySelectorAll('.printing-option');
+printingOptions.forEach(option => {
+option.addEventListener('click', function() {
+const techniqueId = this.id.split('-')[0];
+printingOptions.forEach(opt => {
+opt.classList.remove('bg-primary', 'text-white');
+opt.classList.add('bg-white', 'border', 'border-gray-300', 'text-gray-700');
+});
+this.classList.remove('bg-white', 'border', 'border-gray-300', 'text-gray-700');
+this.classList.add('bg-primary', 'text-white');
+selectedTechnique = techniqueId;
+updateTechniquePrice();
+
+const feedbackDiv = document.createElement('div');
+feedbackDiv.className = 'fixed top-4 right-4 bg-primary text-white px-4 py-2 rounded shadow-lg z-50 animate-fade-in';
+feedbackDiv.textContent = `Technique ${techniqueId.toUpperCase()} sélectionnée`;
+document.body.appendChild(feedbackDiv);
+setTimeout(() => {
+feedbackDiv.classList.add('animate-fade-out');
+setTimeout(() => feedbackDiv.remove(), 300);
+}, 1500);
+});
+});
+
+const sizeQuantityHeader = document.getElementById('sizeQuantityHeader');
+const sizeQuantityContent = document.getElementById('sizeQuantityContent');
+const toggleArrow = document.getElementById('toggleArrow');
+sizeQuantityHeader.addEventListener('click', function() {
+const isExpanded = sizeQuantityContent.classList.contains('expanded');
+sizeQuantityContent.classList.toggle('expanded');
+sizeQuantityContent.classList.toggle('hidden');
+toggleArrow.style.transform = isExpanded ? 'rotate(0deg)' : 'rotate(180deg)';
+const feedbackDiv = document.createElement('div');
+feedbackDiv.className = 'fixed top-4 right-4 bg-primary text-white px-4 py-2 rounded shadow-lg z-50 animate-fade-in';
+feedbackDiv.textContent = isExpanded ? 'Section masquée' : 'Section affichée';
+document.body.appendChild(feedbackDiv);
+setTimeout(() => {
+feedbackDiv.classList.add('animate-fade-out');
+setTimeout(() => feedbackDiv.remove(), 300);
+}, 1500);
+});
+const quantities = {
+'xs': 0,
+'s': 0,
+'m': 1,
+'l': 0,
+'xl': 0,
+'xxl': 0,
+'xxxl': 0
+};
+const prices = {
+'xs': 13000,
+'s': 13000,
+'m': 13000,
+'l': 13500,
+'xl': 14000,
+'xxl': 14500,
+'xxxl': 15000
+};
+function updateTotalPrice() {
+let total = 0;
+let totalItems = 0;
+for (const size in quantities) {
+total += quantities[size] * prices[size];
+totalItems += quantities[size];
+}
+document.getElementById('totalPrice').textContent = total.toLocaleString() + ' FCFA';
+document.getElementById('totalQuantity').textContent = totalItems;
+}
+document.querySelectorAll('.decrease-btn').forEach(btn => {
+btn.addEventListener('click', function() {
+const size = this.dataset.size;
+if (quantities[size] > 0) {
+quantities[size]--;
+document.querySelector(`.quantity-display[data-size="${size}"]`).textContent = quantities[size];
+updateTotalPrice();
+}
+});
+});
+document.querySelectorAll('.increase-btn').forEach(btn => {
+btn.addEventListener('click', function() {
+const size = this.dataset.size;
+quantities[size]++;
+document.querySelector(`.quantity-display[data-size="${size}"]`).textContent = quantities[size];
+updateTotalPrice();
+const feedbackDiv = document.createElement('div');
+feedbackDiv.className = 'fixed top-4 right-4 bg-primary text-white px-4 py-2 rounded shadow-lg z-50 animate-fade-in';
+feedbackDiv.textContent = `${size.toUpperCase()}: ${quantities[size]} article(s)`;
+document.body.appendChild(feedbackDiv);
+setTimeout(() => {
+feedbackDiv.classList.add('animate-fade-out');
+setTimeout(() => feedbackDiv.remove(), 300);
+}, 1500);
+});
+});
+updateTotalPrice();
+});
+});
+</script>
+</body>
+</html>

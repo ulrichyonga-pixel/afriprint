@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AfriPrint - Impression à la demande</title>
+<script src="https://cdn.tailwindcss.com/3.4.16"></script>
+<script>tailwind.config={theme:{extend:{colors:{primary:'#FF6B00',secondary:'#4A4A4A'},borderRadius:{'none':'0px','sm':'4px',DEFAULT:'8px','md':'12px','lg':'16px','xl':'20px','2xl':'24px','3xl':'32px','full':'9999px','button':'8px'}}}}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.6.0/remixicon.min.css">
+<style>
+:where([class^="ri-"])::before { content: "\f3c2"; }
+body {
+font-family: 'Poppins', sans-serif;
+background-color: #FFFFFF;
+}
+.hero-section {
+background-image: url('https://readdy.ai/api/search-image?query=modern%20print%20on%20demand%20workshop%20with%20custom%20t-shirts%20being%20printed%2C%20digital%20printing%20machines%2C%20colorful%20t-shirt%20designs%2C%20professional%20studio%20lighting%2C%20commercial%20quality%2C%20high%20resolution%2C%20warm%20and%20inviting%20atmosphere%2C%20perfect%20for%20e-commerce%20hero%20image&width=375&height=300&seq=12346&orientation=landscape');
+background-size: cover;
+background-position: center;
+}
+.step-circle {
+width: 36px;
+height: 36px;
+border-radius: 50%;
+display: flex;
+align-items: center;
+justify-content: center;
+background-color: #FF6B00;
+color: white;
+font-weight: 600;
+}
+.dropzone {
+border: 2px dashed #E0E0E0;
+transition: all 0.3s ease;
+}
+.dropzone:hover {
+border-color: #FF6B00;
+}
+</style>
+</head>
+<body class="w-[375px] min-h-[762px]">
+<!-- Navigation Bar -->
+<nav class="fixed top-0 w-full bg-white shadow-md z-50 px-4 py-3">
+<div class="flex items-center justify-between">
+<div class="font-['Pacifico'] text-primary text-2xl">AfriPrint</div>
+<div class="flex items-center space-x-3">
+<button class="w-8 h-8 flex items-center justify-center text-gray-600 cursor-pointer">
+<i class="ri-user-line ri-lg"></i>
+</button>
+<button class="w-8 h-8 flex items-center justify-center text-gray-600 cursor-pointer">
+<i class="ri-shopping-cart-line ri-lg"></i>
+</button>
+</div>
+</div>
+</nav>
+<!-- Main Content -->
+<main class="pt-[60px] pb-[70px]">
+<!-- Hero Section -->
+<section class="hero-section relative h-[240px] mb-6">
+<div class="absolute inset-0 bg-black bg-opacity-40"></div>
+<div class="relative z-10 h-full flex flex-col justify-center items-center text-center px-6">
+<h1 class="text-white text-2xl font-bold mb-2">Imprimez vos idées</h1>
+<p class="text-white text-sm mb-4">Créez des produits personnalisés avec notre service d'impression à la demande</p>
+<button class="bg-primary hover:bg-opacity-90 text-white py-2 px-6 !rounded-button font-medium cursor-pointer">
+Commencer votre projet
+</button>
+</div>
+</section>
+<!-- Popular Products -->
+<section class="px-4 mb-8">
+<div class="flex justify-between items-center mb-4">
+<h2 class="text-xl font-semibold">Produits Populaires</h2>
+<a href="#" class="text-primary text-sm font-medium cursor-pointer">Voir tout</a>
+</div>
+<div class="grid grid-cols-2 gap-3">
+<div class="bg-white rounded shadow overflow-hidden">
+<div class="h-[120px] overflow-hidden">
+<img src="https://readdy.ai/api/search-image?query=plain%20black%20t-shirt%2C%20no%20design%2C%20professional%20product%20photography%20on%20pure%20white%20background%2C%20high%20quality%20fabric%20texture%20visible%2C%20commercial%20quality%2C%20front%20view%2C%20clean%20and%20minimal%2C%20full%20t-shirt%20visible&width=180&height=120&seq=2001&orientation=landscape" alt="T-shirt Pilot" class="w-full h-full object-contain">
+</div>
+<div class="p-2">
+<h3 class="text-sm font-medium truncate">T-shirt Classique</h3>
+<p class="text-primary font-semibold text-sm">2 000 FCFA</p>
+</div>
+</div>
+<div class="bg-white rounded shadow overflow-hidden">
+<div class="h-[120px] overflow-hidden">
+<img src="https://readdy.ai/api/search-image?query=plain%20black%20t-shirt%2C%20no%20design%2C%20professional%20product%20photography%20on%20pure%20white%20background%2C%20high%20quality%20fabric%20texture%20visible%2C%20commercial%20quality%2C%20front%20view%2C%20clean%20and%20minimal%2C%20full%20t-shirt%20visible&width=180&height=120&seq=2002&orientation=landscape" alt="T-shirt Manga" class="w-full h-full object-contain">
+</div>
+<div class="p-2">
+<h3 class="text-sm font-medium truncate">T-shirt Premium</h3>
+<p class="text-primary font-semibold text-sm">3 000 FCFA</p>
+</div>
+</div>
+<div class="bg-white rounded shadow overflow-hidden">
+<div class="h-[120px] overflow-hidden">
+<img src="https://readdy.ai/api/search-image?query=plain%20black%20polo%20shirt%2C%20no%20design%2C%20professional%20product%20photography%20on%20pure%20white%20background%2C%20high%20quality%20fabric%20texture%20visible%2C%20commercial%20quality%2C%20front%20view%2C%20clean%20and%20minimal%2C%20full%20polo%20visible&width=180&height=120&seq=2003&orientation=landscape" alt="Polo Pilot" class="w-full h-full object-contain">
+</div>
+<div class="p-2">
+<h3 class="text-sm font-medium truncate">Polo Classique</h3>
+<p class="text-primary font-semibold text-sm">8 000 FCFA</p>
+</div>
+</div>
+<div class="bg-white rounded shadow overflow-hidden">
+<div class="h-[120px] overflow-hidden">
+<img src="https://readdy.ai/api/search-image?query=classic%20white%20ceramic%20mug%2C%20simple%20elegant%20design%2C%20professional%20product%20photography%20on%20white%20background%2C%20high%20quality%2C%20commercial%20quality%2C%20front%20view&width=180&height=120&seq=2004&orientation=landscape" alt="Mug" class="w-full h-full object-cover object-top">
+</div>
+<div class="p-2">
+<h3 class="text-sm font-medium truncate">Mug Classique</h3>
+<p class="text-primary font-semibold text-sm">5 000 FCFA</p>
+</div>
+</div>
+</div>
+</section>
+<!-- How It Works -->
+<section class="px-4 mb-8 bg-gray-50 py-6">
+<h2 class="text-xl font-semibold mb-4">Comment ça marche</h2>
+<div class="space-y-4">
+<div class="flex items-start">
+<div class="step-circle mr-3 flex-shrink-0">1</div>
+<div>
+<h3 class="font-medium mb-1">Choisissez votre produit</h3>
+<p class="text-sm text-gray-600">Sélectionnez parmi notre gamme de produits personnalisables</p>
+</div>
+</div>
+<div class="flex items-start">
+<div class="step-circle mr-3 flex-shrink-0">2</div>
+<div>
+<h3 class="font-medium mb-1">Personnalisez avec votre design</h3>
+<p class="text-sm text-gray-600">Téléchargez votre design ou utilisez notre outil de création</p>
+</div>
+</div>
+<div class="flex items-start">
+<div class="step-circle mr-3 flex-shrink-0">3</div>
+<div>
+<h3 class="font-medium mb-1">Recevez votre commande</h3>
+<p class="text-sm text-gray-600">Nous imprimons et expédions directement à votre adresse</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Upload Design Section -->
+<section class="px-4 mb-8">
+<h2 class="text-xl font-semibold mb-4">Prêt à commencer votre projet d'impression ?</h2>
+<button class="bg-primary text-white py-2 px-6 !rounded-button mb-4 hover:bg-opacity-90 w-full">Commencez maintenant</button>
+</section>
+<!-- Why Choose AfriPrint Section -->
+<section class="px-4 mb-8 bg-gray-50 py-6">
+<h2 class="text-xl font-semibold mb-4">Pourquoi choisir AfriPrint ?</h2>
+<div class="grid grid-cols-1 gap-4">
+<div class="flex items-start">
+<div class="w-10 h-10 flex items-center justify-center bg-primary bg-opacity-10 rounded-lg mr-3">
+<i class="ri-award-line text-primary ri-lg"></i>
+</div>
+<div>
+<h3 class="font-medium text-base mb-1">Qualité Premium</h3>
+<p class="text-sm text-gray-600">Nous utilisons des équipements d'impression de dernière génération et des matériaux de haute qualité pour garantir des résultats exceptionnels.</p>
+</div>
+</div>
+<div class="flex items-start">
+<div class="w-10 h-10 flex items-center justify-center bg-primary bg-opacity-10 rounded-lg mr-3">
+<i class="ri-time-line text-primary ri-lg"></i>
+</div>
+<div>
+<h3 class="font-medium text-base mb-1">Livraison Rapide</h3>
+<p class="text-sm text-gray-600">Production et expédition en 2-4 jours ouvrables pour toutes vos commandes personnalisées.</p>
+</div>
+</div>
+<div class="flex items-start">
+<div class="w-10 h-10 flex items-center justify-center bg-primary bg-opacity-10 rounded-lg mr-3">
+<i class="ri-customer-service-2-line text-primary ri-lg"></i>
+</div>
+<div>
+<h3 class="font-medium text-base mb-1">Support Client Dédié</h3>
+<p class="text-sm text-gray-600">Notre équipe est disponible 7j/7 pour vous accompagner dans la réalisation de vos projets.</p>
+</div>
+</div>
+<div class="flex items-start">
+<div class="w-10 h-10 flex items-center justify-center bg-primary bg-opacity-10 rounded-lg mr-3">
+<i class="ri-secure-payment-line text-primary ri-lg"></i>
+</div>
+<div>
+<h3 class="font-medium text-base mb-1">Paiement Sécurisé</h3>
+<p class="text-sm text-gray-600">Transactions sécurisées et options de paiement flexibles pour votre tranquillité d'esprit.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Testimonials -->
+<section class="px-4 mb-8">
+<h2 class="text-xl font-semibold mb-4">Avis clients</h2>
+<div class="space-y-4">
+<div class="bg-white rounded shadow p-4">
+<div class="flex items-center mb-2">
+<div class="w-10 h-10 rounded-full bg-gray-200 mr-3 overflow-hidden">
+<img src="https://readdy.ai/api/search-image?query=portrait%2520of%2520african%2520woman%2C%2520professional%2520headshot%2C%2520neutral%2520background%2C%2520friendly%2520smile%2C%2520business%2520casual%2520attire&width=40&height=40&seq=3001&orientation=squarish" alt="Sophie Diallo" class="w-full h-full object-cover">
+</div>
+<div>
+<h3 class="text-sm font-medium">Sophie Diallo</h3>
+<div class="flex text-yellow-400 text-xs">
+<i class="ri-star-fill"></i>
+<i class="ri-star-fill"></i>
+<i class="ri-star-fill"></i>
+<i class="ri-star-fill"></i>
+<i class="ri-star-fill"></i>
+</div>
+</div>
+</div>
+<p class="text-sm text-gray-600">"J'ai commandé des t-shirts personnalisés pour mon entreprise et le résultat est magnifique ! La qualité d'impression est excellente et les délais ont été respectés."</p>
+</div>
+<div class="bg-white rounded shadow p-4">
+<div class="flex items-center mb-2">
+<div class="w-10 h-10 rounded-full bg-gray-200 mr-3 overflow-hidden">
+<img src="https://readdy.ai/api/search-image?query=portrait%2520of%2520young%2520african%2520male%2520fashion%2520designer%2C%2520professional%2520headshot%2C%2520neutral%2520background%2C%2520confident%2520smile%2C%2520stylish%2520appearance&width=40&height=40&seq=3002&orientation=squarish" alt="Uly.Clothing" class="w-full h-full object-cover">
+</div>
+<div>
+<h3 class="text-sm font-medium">uly.clothing</h3>
+<div class="flex text-yellow-400 text-xs">
+<i class="ri-star-fill"></i>
+<i class="ri-star-fill"></i>
+<i class="ri-star-fill"></i>
+<i class="ri-star-fill"></i>
+<i class="ri-star-fill"></i>
+</div>
+</div>
+</div>
+<p class="text-sm text-gray-600">"En tant que marque de vêtements, la qualité est notre priorité. AfriPrint nous accompagne depuis le début avec une impression impeccable sur nos t-shirts. Leur service client et leurs délais de production sont exceptionnels. Un partenaire de confiance !"</p>
+</div>
+</div>
+</section>
+<!-- Newsletter -->
+<section class="px-4 mb-8 bg-primary bg-opacity-10 py-6">
+<h2 class="text-xl font-semibold mb-2">Restez informé</h2>
+<p class="text-sm text-gray-600 mb-4">Inscrivez-vous à notre newsletter pour recevoir nos offres exclusives</p>
+<div class="flex">
+<input type="email" placeholder="Votre email" class="flex-1 py-2 px-3 border-none rounded-l !rounded-button focus:outline-none">
+<button class="bg-primary text-white py-2 px-4 rounded-r !rounded-button cursor-pointer">S'inscrire</button>
+</div>
+</section>
+</main>
+<!-- Tab Bar -->
+<nav class="fixed bottom-0 w-full bg-white shadow-[0_-2px_10px_rgba(0,0,0,0.05)] z-50">
+<div class="grid grid-cols-5 h-[60px]">
+<a href="#" class="flex flex-col items-center justify-center text-primary cursor-pointer">
+<div class="w-6 h-6 flex items-center justify-center">
+<i class="ri-home-5-fill ri-lg"></i>
+</div>
+<span class="text-xs mt-1">Accueil</span>
+</a>
+<a href="#" class="flex flex-col items-center justify-center text-gray-500 cursor-pointer">
+<div class="w-6 h-6 flex items-center justify-center">
+<i class="ri-t-shirt-line ri-lg"></i>
+</div>
+<span class="text-xs mt-1">Produits</span>
+</a>
+<a href="#" class="flex flex-col items-center justify-center text-gray-500 cursor-pointer">
+<div class="w-6 h-6 flex items-center justify-center">
+<i class="ri-palette-line ri-lg"></i>
+</div>
+<span class="text-xs mt-1">Créer</span>
+</a>
+<a href="#" class="flex flex-col items-center justify-center text-gray-500 cursor-pointer">
+<div class="w-6 h-6 flex items-center justify-center">
+<i class="ri-shopping-bag-line ri-lg"></i>
+</div>
+<span class="text-xs mt-1">Commandes</span>
+</a>
+<a href="#" class="flex flex-col items-center justify-center text-gray-500 cursor-pointer">
+<div class="w-6 h-6 flex items-center justify-center">
+<i class="ri-user-line ri-lg"></i>
+</div>
+<span class="text-xs mt-1">Compte</span>
+</a>
+</div>
+</nav>
+<script>
+</script>
+</body>
+</html>

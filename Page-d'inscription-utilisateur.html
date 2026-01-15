@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Inscription - AfriPrint</title>
+<script src="https://cdn.tailwindcss.com/3.4.16"></script>
+<script>tailwind.config={theme:{extend:{colors:{primary:'#FF6B00',secondary:'#FFA366'},borderRadius:{'none':'0px','sm':'4px',DEFAULT:'8px','md':'12px','lg':'16px','xl':'20px','2xl':'24px','3xl':'32px','full':'9999px','button':'8px'}}}}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.6.0/remixicon.min.css">
+<style>
+:where([class^="ri-"])::before { content: "\f3c2"; }
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: #ffffff;
+}
+.toggle-password:focus {
+  outline: none;
+}
+</style>
+</head>
+<body class="bg-white min-h-screen flex flex-col">
+<div class="w-full max-w-[375px] mx-auto min-h-screen flex flex-col">
+  <!-- Header -->
+  <header class="pt-12 pb-6 px-6">
+    <div class="flex items-center mb-6">
+      <a href="https://readdy.ai/home/2f3c8e55-ee0b-4f26-8c37-97c30ad562b4/d14cf9ca-087f-40b7-9247-7bef12fbbac3" data-readdy="true" class="w-8 h-8 flex items-center justify-center text-primary cursor-pointer">
+        <i class="ri-arrow-left-line ri-lg"></i>
+      </a>
+    </div>
+    <h1 class="text-3xl font-['Pacifico'] text-primary mb-2 text-center">AfriPrint</h1>
+    <p class="text-gray-600 text-sm text-center">Créer un compte</p>
+  </header>
+  
+  <main class="flex-1 px-6 pb-24">
+    <form id="registration-form" class="space-y-5">
+      <!-- Nom -->
+      <div>
+        <label for="lastname" class="block text-sm font-medium text-gray-700 mb-1">Nom</label>
+        <div class="relative">
+          <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+            <div class="w-5 h-5 flex items-center justify-center text-gray-400">
+              <i class="ri-user-line"></i>
+            </div>
+          </div>
+          <input type="text" id="lastname" name="lastname" required
+            class="block w-full pl-10 pr-3 py-3 border border-gray-300 rounded-button text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary text-sm"
+            placeholder="Votre nom">
+        </div>
+      </div>
+      
+      <!-- Prénom -->
+      <div>
+        <label for="firstname" class="block text-sm font-medium text-gray-700 mb-1">Prénom</label>
+        <div class="relative">
+          <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+            <div class="w-5 h-5 flex items-center justify-center text-gray-400">
+              <i class="ri-user-line"></i>
+            </div>
+          </div>
+          <input type="text" id="firstname" name="firstname" required
+            class="block w-full pl-10 pr-3 py-3 border border-gray-300 rounded-button text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary text-sm"
+            placeholder="Votre prénom">
+        </div>
+      </div>
+      
+      <!-- Email -->
+      <div>
+        <label for="email" class="block text-sm font-medium text-gray-700 mb-1">Adresse e-mail</label>
+        <div class="relative">
+          <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+            <div class="w-5 h-5 flex items-center justify-center text-gray-400">
+              <i class="ri-mail-line"></i>
+            </div>
+          </div>
+          <input type="email" id="email" name="email" autocomplete="email" required
+            class="block w-full pl-10 pr-3 py-3 border border-gray-300 rounded-button text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary text-sm"
+            placeholder="exemple@email.com">
+        </div>
+      </div>
+      
+      <!-- Mot de passe -->
+      <div>
+        <label for="password" class="block text-sm font-medium text-gray-700 mb-1">Mot de passe</label>
+        <div class="relative">
+          <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+            <div class="w-5 h-5 flex items-center justify-center text-gray-400">
+              <i class="ri-lock-line"></i>
+            </div>
+          </div>
+          <input type="password" id="password" name="password" autocomplete="new-password" required
+            class="block w-full pl-10 pr-10 py-3 border border-gray-300 rounded-button text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary text-sm"
+            placeholder="••••••••">
+          <div class="absolute inset-y-0 right-0 pr-3 flex items-center">
+            <button type="button" class="toggle-password w-5 h-5 flex items-center justify-center text-gray-400 cursor-pointer">
+              <i class="ri-eye-line"></i>
+            </button>
+          </div>
+        </div>
+        <p class="mt-1 text-xs text-gray-500">8 caractères minimum avec chiffres et lettres</p>
+      </div>
+      
+      <!-- Confirmation mot de passe -->
+      <div>
+        <label for="confirm-password" class="block text-sm font-medium text-gray-700 mb-1">Confirmation du mot de passe</label>
+        <div class="relative">
+          <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+            <div class="w-5 h-5 flex items-center justify-center text-gray-400">
+              <i class="ri-lock-line"></i>
+            </div>
+          </div>
+          <input type="password" id="confirm-password" name="confirm-password" autocomplete="new-password" required
+            class="block w-full pl-10 pr-10 py-3 border border-gray-300 rounded-button text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary text-sm"
+            placeholder="••••••••">
+          <div class="absolute inset-y-0 right-0 pr-3 flex items-center">
+            <button type="button" class="toggle-confirm-password w-5 h-5 flex items-center justify-center text-gray-400 cursor-pointer">
+              <i class="ri-eye-line"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Conditions d'utilisation -->
+      <div class="flex items-start">
+        <div class="flex items-center h-5">
+          <input id="terms" name="terms" type="checkbox" required
+            class="h-4 w-4 text-primary focus:ring-primary border-gray-300 rounded cursor-pointer">
+        </div>
+        <div class="ml-3 text-sm">
+          <label for="terms" class="text-gray-700">
+            J'accepte les <a href="#" class="text-primary hover:text-primary/80">conditions d'utilisation</a> et la <a href="#" class="text-primary hover:text-primary/80">politique de confidentialité</a>
+          </label>
+        </div>
+      </div>
+      
+      <!-- Bouton d'inscription -->
+      <div>
+        <button type="submit" class="w-full flex justify-center py-3 px-4 border border-transparent rounded-button shadow-sm text-sm font-medium text-white bg-primary hover:bg-primary/90 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary !rounded-button cursor-pointer">
+          S'inscrire
+        </button>
+      </div>
+    </form>
+    
+    <!-- Social Login Options -->
+    <div class="mt-8">
+      <div class="relative">
+        <div class="absolute inset-0 flex items-center">
+          <div class="w-full border-t border-gray-300"></div>
+        </div>
+        <div class="relative flex justify-center text-sm">
+          <span class="px-2 bg-white text-gray-500">Ou continuer avec</span>
+        </div>
+      </div>
+      <div class="mt-6 grid grid-cols-3 gap-3">
+        <div>
+          <a href="#" class="w-full inline-flex justify-center py-2 px-4 border border-gray-300 rounded-button shadow-sm bg-white text-sm font-medium text-gray-500 hover:bg-gray-50 cursor-pointer">
+            <div class="w-5 h-5 flex items-center justify-center">
+              <i class="ri-google-fill text-[#EA4335]"></i>
+            </div>
+          </a>
+        </div>
+        <div>
+          <a href="#" class="w-full inline-flex justify-center py-2 px-4 border border-gray-300 rounded-button shadow-sm bg-white text-sm font-medium text-gray-500 hover:bg-gray-50 cursor-pointer">
+            <div class="w-5 h-5 flex items-center justify-center">
+              <i class="ri-facebook-fill text-[#1877F2]"></i>
+            </div>
+          </a>
+        </div>
+        <div>
+          <a href="#" class="w-full inline-flex justify-center py-2 px-4 border border-gray-300 rounded-button shadow-sm bg-white text-sm font-medium text-gray-500 hover:bg-gray-50 cursor-pointer">
+            <div class="w-5 h-5 flex items-center justify-center">
+              <i class="ri-apple-fill"></i>
+            </div>
+          </a>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Login Link -->
+    <div class="text-center mt-8">
+      <p class="text-sm text-gray-600">
+        Déjà inscrit ?
+        <a href="https://readdy.ai/home/2f3c8e55-ee0b-4f26-8c37-97c30ad562b4/d14cf9ca-087f-40b7-9247-7bef12fbbac3" data-readdy="true" class="font-medium text-primary hover:text-primary/80">
+          Se connecter
+        </a>
+      </p>
+    </div>
+  </main>
+  
+  <!-- Footer -->
+  <footer class="py-4 px-6 bg-white border-t border-gray-200 fixed bottom-0 w-full max-w-[375px]">
+    <div class="flex flex-col items-center space-y-2">
+      <div class="flex space-x-4 text-xs text-gray-500">
+        <a href="#" class="hover:text-gray-700">Conditions d'utilisation</a>
+        <a href="#" class="hover:text-gray-700">Politique de confidentialité</a>
+      </div>
+      <div class="text-xs text-gray-400">
+        © 2025 AfriPrint. Tous droits réservés.
+      </div>
+    </div>
+  </footer>
+</div>
+
+<script id="password-toggle-script">
+document.addEventListener('DOMContentLoaded', function() {
+  // Toggle password visibility
+  const togglePassword = document.querySelector('.toggle-password');
+  const passwordInput = document.querySelector('#password');
+  
+  togglePassword.addEventListener('click', function() {
+    const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+    passwordInput.setAttribute('type', type);
+    
+    // Toggle icon
+    const icon = this.querySelector('i');
+    if (type === 'password') {
+      icon.classList.remove('ri-eye-off-line');
+      icon.classList.add('ri-eye-line');
+    } else {
+      icon.classList.remove('ri-eye-line');
+      icon.classList.add('ri-eye-off-line');
+    }
+  });
+  
+  // Toggle confirm password visibility
+  const toggleConfirmPassword = document.querySelector('.toggle-confirm-password');
+  const confirmPasswordInput = document.querySelector('#confirm-password');
+  
+  toggleConfirmPassword.addEventListener('click', function() {
+    const type = confirmPasswordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+    confirmPasswordInput.setAttribute('type', type);
+    
+    // Toggle icon
+    const icon = this.querySelector('i');
+    if (type === 'password') {
+      icon.classList.remove('ri-eye-off-line');
+      icon.classList.add('ri-eye-line');
+    } else {
+      icon.classList.remove('ri-eye-line');
+      icon.classList.add('ri-eye-off-line');
+    }
+  });
+});
+</script>
+
+<script id="form-validation-script">
+document.addEventListener('DOMContentLoaded', function() {
+  const registrationForm = document.getElementById('registration-form');
+  
+  registrationForm.addEventListener('submit', function(e) {
+    e.preventDefault();
+    
+    // Get form values
+    const lastname = document.getElementById('lastname').value;
+    const firstname = document.getElementById('firstname').value;
+    const email = document.getElementById('email').value;
+    const password = document.getElementById('password').value;
+    const confirmPassword = document.getElementById('confirm-password').value;
+    const termsAccepted = document.getElementById('terms').checked;
+    
+    // Simple validation
+    if (!lastname || !firstname || !email || !password || !confirmPassword) {
+      showNotification('Veuillez remplir tous les champs', 'error');
+      return;
+    }
+    
+    // Email validation
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(email)) {
+      showNotification('Veuillez saisir une adresse e-mail valide', 'error');
+      return;
+    }
+    
+    // Password validation
+    if (password.length < 8) {
+      showNotification('Le mot de passe doit contenir au moins 8 caractères', 'error');
+      return;
+    }
+    
+    // Password match validation
+    if (password !== confirmPassword) {
+      showNotification('Les mots de passe ne correspondent pas', 'error');
+      return;
+    }
+    
+    // Terms validation
+    if (!termsAccepted) {
+      showNotification('Veuillez accepter les conditions d\'utilisation', 'error');
+      return;
+    }
+    
+    // Simulation of successful registration
+    showNotification('Inscription réussie!', 'success');
+    
+    // Redirect to login page after 2 seconds
+    setTimeout(() => {
+      window.location.href = "https://readdy.ai/home/2f3c8e55-ee0b-4f26-8c37-97c30ad562b4/d14cf9ca-087f-40b7-9247-7bef12fbbac3";
+    }, 2000);
+  });
+});
+</script>
+
+<script id="notification-script">
+function showNotification(message, type) {
+  // Remove any existing notification
+  const existingNotification = document.querySelector('.notification');
+  if (existingNotification) {
+    existingNotification.remove();
+  }
+  
+  // Create a new notification
+  const notification = document.createElement('div');
+  notification.className = `notification fixed top-4 left-1/2 transform -translate-x-1/2 px-4 py-2 rounded-md text-white text-sm font-medium z-50 ${type === 'error' ? 'bg-red-500' : 'bg-green-500'}`;
+  notification.textContent = message;
+  document.body.appendChild(notification);
+  
+  // Remove the notification after 3 seconds
+  setTimeout(() => {
+    notification.remove();
+  }, 3000);
+}
+</script>
+</body>
+</html>

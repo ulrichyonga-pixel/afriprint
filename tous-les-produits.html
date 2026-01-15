@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Catalogue de Produits - AfriPrint</title>
+<script src="https://cdn.tailwindcss.com/3.4.16"></script>
+<script>tailwind.config={theme:{extend:{colors:{primary:'#FF6B00',secondary:'#4ECDC4'},borderRadius:{'none':'0px','sm':'4px',DEFAULT:'8px','md':'12px','lg':'16px','xl':'20px','2xl':'24px','3xl':'32px','full':'9999px','button':'8px'}}}}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.6.0/remixicon.min.css">
+<style>
+:where([class^="ri-"])::before { content: "\f3c2"; }
+body {
+font-family: 'Montserrat', sans-serif;
+}
+.category-scroll::-webkit-scrollbar {
+display: none;
+}
+.category-scroll {
+-ms-overflow-style: none;
+scrollbar-width: none;
+}
+.filter-chip input[type="checkbox"] {
+position: absolute;
+opacity: 0;
+width: 0;
+height: 0;
+}
+.filter-chip input[type="checkbox"] + label {
+cursor: pointer;
+padding: 0.5rem 1rem;
+border-radius: 9999px;
+background-color: #f3f4f6;
+color: #4b5563;
+font-size: 0.75rem;
+transition: all 0.2s;
+white-space: nowrap;
+}
+.filter-chip input[type="checkbox"]:checked + label {
+background-color: #FF8C00;
+color: white;
+}
+.color-filter input[type="checkbox"] {
+position: absolute;
+opacity: 0;
+width: 0;
+height: 0;
+}
+.color-filter input[type="checkbox"] + label {
+cursor: pointer;
+display: block;
+width: 24px;
+height: 24px;
+border-radius: 50%;
+transition: all 0.2s;
+}
+.color-filter input[type="checkbox"]:checked + label {
+transform: scale(1.1);
+box-shadow: 0 0 0 2px white, 0 0 0 4px #FF8C00;
+}
+</style>
+</head>
+<body class="bg-gray-50">
+<!-- Nav Bar -->
+<nav class="fixed top-0 w-full bg-white shadow-md z-50 px-4 py-3 flex items-center justify-between">
+<h1 class="text-xl font-['Pacifico'] text-primary">AfriPrint</h1>
+<div class="flex items-center space-x-3">
+<div class="w-8 h-8 flex items-center justify-center cursor-pointer" id="openSearchBar">
+<i class="ri-search-line text-gray-600"></i>
+</div>
+<a href="https://readdy.ai/home/2f3c8e55-ee0b-4f26-8c37-97c30ad562b4/facb4230-e79c-4a35-9353-ce4e265162fe" data-readdy="true" class="w-8 h-8 flex items-center justify-center cursor-pointer">
+<i class="ri-shopping-cart-line text-gray-600"></i>
+</a>
+</div>
+</nav>
+<!-- Search Bar (Hidden by default) -->
+<div id="searchBarContainer" class="fixed top-0 left-0 w-full bg-white z-50 pt-16 pb-2 px-4 shadow-md hidden">
+<div class="relative flex items-center">
+<input type="text" placeholder="Rechercher un produit..." class="w-full pl-10 pr-4 py-2 bg-gray-100 rounded-full text-sm focus:outline-none">
+<i class="ri-search-line absolute left-3 text-gray-500"></i>
+<button id="closeSearchBar" class="absolute right-3 text-gray-500">
+<i class="ri-close-line"></i>
+</button>
+</div>
+</div>
+<!-- Main Content -->
+<main class="pt-16 pb-20 bg-gray-50 min-h-screen">
+<!-- Filter Categories -->
+<div class="px-4 py-3">
+<h2 class="text-lg font-medium">Tous nos produits</h2>
+</div>
+<!-- Secondary Filters -->
+<div class="px-4 py-2 flex justify-between items-center">
+<div class="flex space-x-2">
+<button id="priceFilterBtn" class="flex items-center space-x-1 px-3 py-1.5 bg-white rounded-full text-xs shadow-sm border border-gray-100">
+<span>Prix</span>
+<i class="ri-arrow-down-s-line"></i>
+</button>
+<button id="colorFilterBtn" class="flex items-center space-x-1 px-3 py-1.5 bg-white rounded-full text-xs shadow-sm border border-gray-100">
+<span>Couleur</span>
+<i class="ri-arrow-down-s-line"></i>
+</button>
+</div>
+<button id="advancedFilterBtn" class="flex items-center space-x-1 px-3 py-1.5 bg-white rounded-full text-xs shadow-sm border border-gray-100">
+<i class="ri-filter-3-line"></i>
+<span>Filtrer</span>
+</button>
+</div>
+<!-- Products Grid -->
+<div class="px-4 py-3 grid grid-cols-2 gap-4">
+<!-- Product 1 - Black T-shirt Basic -->
+<div class="bg-white rounded-lg shadow-sm overflow-hidden cursor-pointer">
+<div class="relative h-40 overflow-hidden">
+<img src="https://readdy.ai/api/search-image?query=plain%20black%20t-shirt%20mockup%20front%20view%2C%20professional%20product%20photography%20on%20white%20background%2C%20high%20quality%20cotton%20fabric%2C%20clear%20full%20view%20of%20the%20shirt%2C%20no%20design%20or%20graphics&width=180&height=160&seq=101&orientation=portrait" alt="T-shirt Noir Basic" class="w-full h-full object-cover object-top">
+</div>
+<div class="p-3">
+<h3 class="font-medium text-sm">T-shirt Noir Basic</h3>
+<p class="text-xs text-gray-500 mb-2">100% coton</p>
+<p class="font-semibold text-primary whitespace-nowrap mb-2">2 000 FCFA</p>
+<button class="w-full py-1.5 bg-primary text-white text-xs rounded-button cursor-pointer">
+Personnaliser
+</button>
+</div>
+</div>
+<!-- Product 2 - Black T-shirt Premium -->
+<div class="bg-white rounded-lg shadow-sm overflow-hidden cursor-pointer">
+<div class="relative h-40 overflow-hidden">
+<img src="https://readdy.ai/api/search-image?query=premium%20black%20t-shirt%20mockup%20front%20view%2C%20professional%20product%20photography%20on%20white%20background%2C%20high%20quality%20cotton%20fabric%2C%20clear%20full%20view%20of%20the%20shirt%2C%20no%20design%20or%20graphics&width=180&height=160&seq=102&orientation=portrait" alt="T-shirt Noir Premium" class="w-full h-full object-cover object-top">
+</div>
+<div class="p-3">
+<h3 class="font-medium text-sm">T-shirt Noir Premium</h3>
+<p class="text-xs text-gray-500 mb-2">Coton peigné</p>
+<p class="font-semibold text-primary whitespace-nowrap mb-2">3 000 FCFA</p>
+<button class="w-full py-1.5 bg-primary text-white text-xs rounded-button cursor-pointer">
+Personnaliser
+</button>
+</div>
+</div>
+<!-- Product 3 - Mug -->
+<div class="bg-white rounded-lg shadow-sm overflow-hidden cursor-pointer">
+<div class="relative h-40 overflow-hidden">
+<img src="https://readdy.ai/api/search-image?query=white%20ceramic%20mug%20mockup%2C%20professional%20product%20photography%20on%20white%20background%2C%20clear%20full%20view%20of%20the%20mug%2C%20no%20design%20or%20graphics%2C%20high%20quality%20ceramic%20material&width=180&height=160&seq=103&orientation=portrait" alt="Mug Céramique" class="w-full h-full object-cover object-top">
+</div>
+<div class="p-3">
+<h3 class="font-medium text-sm">Mug Céramique</h3>
+<p class="text-xs text-gray-500 mb-2">Céramique blanche</p>
+<p class="font-semibold text-primary whitespace-nowrap mb-2">5 000 FCFA</p>
+<button class="w-full py-1.5 bg-primary text-white text-xs rounded-button cursor-pointer">
+Personnaliser
+</button>
+</div>
+</div>
+<!-- Product 4 - Black Polo -->
+<div class="bg-white rounded-lg shadow-sm overflow-hidden cursor-pointer">
+<div class="relative h-40 overflow-hidden">
+<img src="https://readdy.ai/api/search-image?query=black%20polo%20shirt%20mockup%20front%20view%2C%20professional%20product%20photography%20on%20white%20background%2C%20high%20quality%20cotton%20pique%20fabric%2C%20clear%20full%20view%20of%20the%20polo%2C%20no%20design%20or%20graphics&width=180&height=160&seq=104&orientation=portrait" alt="Polo Noir" class="w-full h-full object-cover object-top">
+</div>
+<div class="p-3">
+<h3 class="font-medium text-sm">Polo Noir</h3>
+<p class="text-xs text-gray-500 mb-2">Piqué premium</p>
+<p class="font-semibold text-primary whitespace-nowrap mb-2">8 000 FCFA</p>
+<button class="w-full py-1.5 bg-primary text-white text-xs rounded-button cursor-pointer">
+Personnaliser
+</button>
+</div>
+</div>
+<!-- Product 5 - Tote Bag -->
+<div class="bg-white rounded-lg shadow-sm overflow-hidden cursor-pointer">
+<div class="relative h-40 overflow-hidden">
+<img src="https://readdy.ai/api/search-image?query=canvas%20tote%20bag%20mockup%20front%20view%2C%20professional%20product%20photography%20on%20white%20background%2C%20high%20quality%20cotton%20canvas%20fabric%2C%20clear%20full%20view%20of%20the%20bag%2C%20no%20design%20or%20graphics%2C%20natural%20fabric%20texture%20visible&width=180&height=160&seq=105&orientation=portrait" alt="Tote Bag" class="w-full h-full object-cover object-top">
+</div>
+<div class="p-3">
+<h3 class="font-medium text-sm">Tote Bag</h3>
+<p class="text-xs text-gray-500 mb-2">Toile de coton</p>
+<p class="font-semibold text-primary whitespace-nowrap mb-2">4 000 FCFA</p>
+<button class="w-full py-1.5 bg-primary text-white text-xs rounded-button cursor-pointer">
+Personnaliser
+</button>
+</div>
+</div>
+</div>
+</main>
+<!-- Price Filter Modal -->
+<div id="priceFilterModal" class="fixed inset-0 bg-black bg-opacity-50 z-50 flex items-end justify-center hidden">
+<div class="bg-white rounded-t-lg w-full max-h-[70vh] overflow-y-auto">
+<div class="p-4 border-b border-gray-100">
+<div class="flex justify-between items-center mb-2">
+<h3 class="text-lg font-medium">Filtrer par prix</h3>
+<button class="text-gray-500 closeModal cursor-pointer">
+<i class="ri-close-line text-xl"></i>
+</button>
+</div>
+</div>
+<div class="p-4">
+<div class="space-y-3">
+<div class="flex items-center">
+<input type="radio" name="price" id="price-all" checked class="mr-3">
+<label for="price-all" class="text-sm">Tous les prix</label>
+</div>
+<div class="flex items-center">
+<input type="radio" name="price" id="price-under20" class="mr-3">
+<label for="price-under20" class="text-sm">Moins de 20 €</label>
+</div>
+<div class="flex items-center">
+<input type="radio" name="price" id="price-20-30" class="mr-3">
+<label for="price-20-30" class="text-sm">20 € - 30 €</label>
+</div>
+<div class="flex items-center">
+<input type="radio" name="price" id="price-30-40" class="mr-3">
+<label for="price-30-40" class="text-sm">30 € - 40 €</label>
+</div>
+<div class="flex items-center">
+<input type="radio" name="price" id="price-over40" class="mr-3">
+<label for="price-over40" class="text-sm">Plus de 40 €</label>
+</div>
+<div class="mt-4 pt-4 border-t border-gray-100">
+<div class="flex items-center justify-between">
+<p class="text-sm font-medium">Prix personnalisé</p>
+</div>
+<div class="flex items-center space-x-2 mt-2">
+<input type="number" placeholder="Min" class="w-1/2 px-3 py-2 border border-gray-300 rounded-button text-sm focus:outline-none">
+<span class="text-gray-400">-</span>
+<input type="number" placeholder="Max" class="w-1/2 px-3 py-2 border border-gray-300 rounded-button text-sm focus:outline-none">
+</div>
+</div>
+</div>
+</div>
+<div class="p-4 border-t border-gray-100">
+<button class="w-full py-3 bg-primary text-white rounded-button text-sm cursor-pointer closeModal">
+Appliquer
+</button>
+</div>
+</div>
+</div>
+<!-- Color Filter Modal -->
+<div id="colorFilterModal" class="fixed inset-0 bg-black bg-opacity-50 z-50 flex items-end justify-center hidden">
+<div class="bg-white rounded-t-lg w-full max-h-[70vh] overflow-y-auto">
+<div class="p-4 border-b border-gray-100">
+<div class="flex justify-between items-center mb-2">
+<h3 class="text-lg font-medium">Filtrer par couleur</h3>
+<button class="text-gray-500 closeModal cursor-pointer">
+<i class="ri-close-line text-xl"></i>
+</button>
+</div>
+</div>
+<div class="p-4">
+<div class="grid grid-cols-6 gap-4">
+<div class="color-filter flex flex-col items-center">
+<input type="checkbox" id="color-white" name="color" value="white">
+<label for="color-white" class="bg-white border border-gray-300"></label>
+<span class="text-xs mt-1">Blanc</span>
+</div>
+<div class="color-filter flex flex-col items-center">
+<input type="checkbox" id="color-black" name="color" value="black">
+<label for="color-black" class="bg-black"></label>
+<span class="text-xs mt-1">Noir</span>
+</div>
+<div class="color-filter flex flex-col items-center">
+<input type="checkbox" id="color-gray" name="color" value="gray">
+<label for="color-gray" class="bg-gray-500"></label>
+<span class="text-xs mt-1">Gris</span>
+</div>
+<div class="color-filter flex flex-col items-center">
+<input type="checkbox" id="color-blue" name="color" value="blue">
+<label for="color-blue" class="bg-blue-500"></label>
+<span class="text-xs mt-1">Bleu</span>
+</div>
+<div class="color-filter flex flex-col items-center">
+<input type="checkbox" id="color-red" name="color" value="red">
+<label for="color-red" class="bg-red-500"></label>
+<span class="text-xs mt-1">Rouge</span>
+</div>
+<div class="color-filter flex flex-col items-center">
+<input type="checkbox" id="color-green" name="color" value="green">
+<label for="color-green" class="bg-green-500"></label>
+<span class="text-xs mt-1">Vert</span>
+</div>
+<div class="color-filter flex flex-col items-center">
+<input type="checkbox" id="color-yellow" name="color" value="yellow">
+<label for="color-yellow" class="bg-yellow-500"></label>
+<span class="text-xs mt-1">Jaune</span>
+</div>
+<div class="color-filter flex flex-col items-center">
+<input type="checkbox" id="color-purple" name="color" value="purple">
+<label for="color-purple" class="bg-purple-500"></label>
+<span class="text-xs mt-1">Violet</span>
+</div>
+<div class="color-filter flex flex-col items-center">
+<input type="checkbox" id="color-pink" name="color" value="pink">
+<label for="color-pink" class="bg-pink-500"></label>
+<span class="text-xs mt-1">Rose</span>
+</div>
+<div class="color-filter flex flex-col items-center">
+<input type="checkbox" id="color-orange" name="color" value="orange">
+<label for="color-orange" style="background-color: #FF6B00"></label>
+<span class="text-xs mt-1">Orange</span>
+</div>
+<div class="color-filter flex flex-col items-center">
+<input type="checkbox" id="color-brown" name="color" value="brown">
+<label for="color-brown" class="bg-yellow-800"></label>
+<span class="text-xs mt-1">Marron</span>
+</div>
+<div class="color-filter flex flex-col items-center">
+<input type="checkbox" id="color-teal" name="color" value="teal">
+<label for="color-teal" class="bg-teal-500"></label>
+<span class="text-xs mt-1">Turquoise</span>
+</div>
+</div>
+</div>
+<div class="p-4 border-t border-gray-100">
+<button class="w-full py-3 bg-primary text-white rounded-button text-sm cursor-pointer closeModal">
+Appliquer
+</button>
+</div>
+</div>
+</div>
+<!-- Advanced Filter Modal -->
+<div id="advancedFilterModal" class="fixed inset-0 bg-black bg-opacity-50 z-50 flex items-end justify-center hidden">
+<div class="bg-white rounded-t-lg w-full max-h-[80vh] overflow-y-auto">
+<div class="p-4 border-b border-gray-100">
+<div class="flex justify-between items-center mb-2">
+<h3 class="text-lg font-medium">Filtres avancés</h3>
+<button class="text-gray-500 closeModal cursor-pointer">
+<i class="ri-close-line text-xl"></i>
+</button>
+</div>
+</div>
+<div class="p-4">
+<div class="space-y-5">
+<!-- Category Section -->
+<div>
+<h4 class="font-medium text-sm mb-2">Catégories</h4>
+<div class="grid grid-cols-2 gap-2">
+<div class="flex items-center">
+<input type="checkbox" id="cat-tshirt" class="mr-2">
+<label for="cat-tshirt" class="text-sm">T-shirts</label>
+</div>
+<div class="flex items-center">
+<input type="checkbox" id="cat-sweat" class="mr-2">
+<label for="cat-sweat" class="text-sm">Sweats</label>
+</div>
+<div class="flex items-center">
+<input type="checkbox" id="cat-hoodie" class="mr-2">
+<label for="cat-hoodie" class="text-sm">Hoodies</label>
+</div>
+<div class="flex items-center">
+<input type="checkbox" id="cat-polo" class="mr-2">
+<label for="cat-polo" class="text-sm">Polos</label>
+</div>
+<div class="flex items-center">
+<input type="checkbox" id="cat-cap" class="mr-2">
+<label for="cat-cap" class="text-sm">Casquettes</label>
+</div>
+<div class="flex items-center">
+<input type="checkbox" id="cat-hat" class="mr-2">
+<label for="cat-hat" class="text-sm">Chapeaux</label>
+</div>
+</div>
+</div>
+<!-- Price Section -->
+<div class="pt-3 border-t border-gray-100">
+<h4 class="font-medium text-sm mb-2">Prix</h4>
+<div class="space-y-2">
+<div class="flex items-center">
+<input type="checkbox" id="price-range1" class="mr-2">
+<label for="price-range1" class="text-sm">Moins de 20 €</label>
+</div>
+<div class="flex items-center">
+<input type="checkbox" id="price-range2" class="mr-2">
+<label for="price-range2" class="text-sm">20 € - 30 €</label>
+</div>
+<div class="flex items-center">
+<input type="checkbox" id="price-range3" class="mr-2">
+<label for="price-range3" class="text-sm">30 € - 40 €</label>
+</div>
+<div class="flex items-center">
+<input type="checkbox" id="price-range4" class="mr-2">
+<label for="price-range4" class="text-sm">Plus de 40 €</label>
+</div>
+</div>
+</div>
+<!-- Size Section -->
+<div class="pt-3 border-t border-gray-100">
+<h4 class="font-medium text-sm mb-2">Taille</h4>
+<div class="grid grid-cols-4 gap-2">
+<div class="border border-gray-300 rounded text-center py-1 text-sm cursor-pointer">XS</div>
+<div class="border border-gray-300 rounded text-center py-1 text-sm cursor-pointer">S</div>
+<div class="border border-gray-300 rounded text-center py-1 text-sm cursor-pointer">M</div>
+<div class="border border-gray-300 rounded text-center py-1 text-sm cursor-pointer">L</div>
+<div class="border border-gray-300 rounded text-center py-1 text-sm cursor-pointer">XL</div>
+<div class="border border-gray-300 rounded text-center py-1 text-sm cursor-pointer">XXL</div>
+</div>
+</div>
+<!-- Material Section -->
+<div class="pt-3 border-t border-gray-100">
+<h4 class="font-medium text-sm mb-2">Matière</h4>
+<div class="space-y-2">
+<div class="flex items-center">
+<input type="checkbox" id="material-cotton" class="mr-2">
+<label for="material-cotton" class="text-sm">Coton</label>
+</div>
+<div class="flex items-center">
+<input type="checkbox" id="material-organic" class="mr-2">
+<label for="material-organic" class="text-sm">Coton bio</label>
+</div>
+<div class="flex items-center">
+<input type="checkbox" id="material-polyester" class="mr-2">
+<label for="material-polyester" class="text-sm">Polyester</label>
+</div>
+<div class="flex items-center">
+<input type="checkbox" id="material-blend" class="mr-2">
+<label for="material-blend" class="text-sm">Mélange</label>
+</div>
+</div>
+</div>
+<!-- Sort Section -->
+<div class="pt-3 border-t border-gray-100">
+<h4 class="font-medium text-sm mb-2">Trier par</h4>
+<div class="space-y-2">
+<div class="flex items-center">
+<input type="radio" name="sort" id="sort-popular" class="mr-2" checked>
+<label for="sort-popular" class="text-sm">Popularité</label>
+</div>
+<div class="flex items-center">
+<input type="radio" name="sort" id="sort-recent" class="mr-2">
+<label for="sort-recent" class="text-sm">Nouveautés</label>
+</div>
+<div class="flex items-center">
+<input type="radio" name="sort" id="sort-price-asc" class="mr-2">
+<label for="sort-price-asc" class="text-sm">Prix croissant</label>
+</div>
+<div class="flex items-center">
+<input type="radio" name="sort" id="sort-price-desc" class="mr-2">
+<label for="sort-price-desc" class="text-sm">Prix décroissant</label>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="p-4 border-t border-gray-100">
+<div class="flex space-x-3">
+<button class="w-1/3 py-3 bg-white border border-gray-300 text-gray-700 rounded-button text-sm cursor-pointer closeModal">
+Réinitialiser
+</button>
+<button class="w-2/3 py-3 bg-primary text-white rounded-button text-sm cursor-pointer closeModal">
+Appliquer les filtres
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Tab Bar -->
+<div class="fixed bottom-0 w-full bg-white border-t border-gray-200 px-2 py-1 flex justify-between z-40">
+<a href="#" class="flex flex-col items-center justify-center w-1/5 py-1 cursor-pointer">
+<div class="w-6 h-6 flex items-center justify-center">
+<i class="ri-home-line text-gray-500"></i>
+</div>
+<span class="text-xs text-gray-500">Accueil</span>
+</a>
+<a href="#" class="flex flex-col items-center justify-center w-1/5 py-1 cursor-pointer">
+<div class="w-6 h-6 flex items-center justify-center">
+<i class="ri-t-shirt-line text-primary"></i>
+</div>
+<span class="text-xs text-primary">Produits</span>
+</a>
+<a href="https://readdy.ai/home/2f3c8e55-ee0b-4f26-8c37-97c30ad562b4/facb4230-e79c-4a35-9353-ce4e265162fe" data-readdy="true" class="flex flex-col items-center justify-center w-1/5 py-1 cursor-pointer">
+<div class="w-6 h-6 flex items-center justify-center">
+<i class="ri-palette-line text-gray-500"></i>
+</div>
+<span class="text-xs text-gray-500">Design</span>
+</a>
+<a href="#" class="flex flex-col items-center justify-center w-1/5 py-1 cursor-pointer">
+<div class="w-6 h-6 flex items-center justify-center">
+<i class="ri-shopping-cart-line text-gray-500"></i>
+</div>
+<span class="text-xs text-gray-500">Panier</span>
+</a>
+<a href="#" class="flex flex-col items-center justify-center w-1/5 py-1 cursor-pointer">
+<div class="w-6 h-6 flex items-center justify-center">
+<i class="ri-user-line text-gray-500"></i>
+</div>
+<span class="text-xs text-gray-500">Compte</span>
+</a>
+</div>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+// Search bar toggle
+const openSearchBar = document.getElementById('openSearchBar');
+const closeSearchBar = document.getElementById('closeSearchBar');
+const searchBarContainer = document.getElementById('searchBarContainer');
+openSearchBar.addEventListener('click', function() {
+searchBarContainer.classList.remove('hidden');
+searchBarContainer.querySelector('input').focus();
+});
+closeSearchBar.addEventListener('click', function() {
+searchBarContainer.classList.add('hidden');
+});
+// Filter category selection
+const filterChips = document.querySelectorAll('.filter-chip input');
+filterChips.forEach(chip => {
+chip.addEventListener('change', function() {
+filterChips.forEach(c => {
+if (c !== this) {
+c.checked = false;
+}
+});
+});
+});
+// Modal handling
+const priceFilterBtn = document.getElementById('priceFilterBtn');
+const colorFilterBtn = document.getElementById('colorFilterBtn');
+const advancedFilterBtn = document.getElementById('advancedFilterBtn');
+const priceFilterModal = document.getElementById('priceFilterModal');
+const colorFilterModal = document.getElementById('colorFilterModal');
+const advancedFilterModal = document.getElementById('advancedFilterModal');
+const closeModalButtons = document.querySelectorAll('.closeModal');
+priceFilterBtn.addEventListener('click', function() {
+priceFilterModal.classList.remove('hidden');
+});
+colorFilterBtn.addEventListener('click', function() {
+colorFilterModal.classList.remove('hidden');
+});
+advancedFilterBtn.addEventListener('click', function() {
+advancedFilterModal.classList.remove('hidden');
+});
+closeModalButtons.forEach(button => {
+button.addEventListener('click', function() {
+priceFilterModal.classList.add('hidden');
+colorFilterModal.classList.add('hidden');
+advancedFilterModal.classList.add('hidden');
+});
+});
+// Close modals when clicking outside
+window.addEventListener('click', function(event) {
+if (event.target === priceFilterModal) {
+priceFilterModal.classList.add('hidden');
+}
+if (event.target === colorFilterModal) {
+colorFilterModal.classList.add('hidden');
+}
+if (event.target === advancedFilterModal) {
+advancedFilterModal.classList.add('hidden');
+}
+});
+// Size selection in advanced filter
+const sizeButtons = document.querySelectorAll('.grid.grid-cols-4.gap-2 div');
+sizeButtons.forEach(button => {
+button.addEventListener('click', function() {
+this.classList.toggle('bg-primary');
+this.classList.toggle('text-white');
+this.classList.toggle('border-primary');
+this.classList.toggle('border-gray-300');
+});
+});
+});
+</script>
+</body>
+</html>

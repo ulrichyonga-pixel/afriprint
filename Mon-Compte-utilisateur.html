@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mon Compte - AfriPrint</title>
+<script src="https://cdn.tailwindcss.com/3.4.16"></script>
+<script>tailwind.config={theme:{extend:{colors:{primary:'#FF6B00',secondary:'#4ECDC4'},borderRadius:{'none':'0px','sm':'4px',DEFAULT:'8px','md':'12px','lg':'16px','xl':'20px','2xl':'24px','3xl':'32px','full':'9999px','button':'8px'}}}}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.6.0/remixicon.min.css">
+<style>
+:where([class^="ri-"])::before { content: "\f3c2"; }
+body {
+font-family: 'Montserrat', sans-serif;
+}
+</style>
+</head>
+<body class="bg-gray-50">
+<!-- Nav Bar -->
+<nav class="fixed top-0 w-full bg-white shadow-md z-50 px-4 py-3 flex items-center justify-between">
+<div class="flex items-center">
+<a href="https://readdy.ai/home/2f3c8e55-ee0b-4f26-8c37-97c30ad562b4/facb4230-e79c-4a35-9353-ce4e265162fe" data-readdy="true" class="flex items-center">
+<h1 class="text-xl font-['Pacifico'] text-primary">AfriPrint</h1>
+</a>
+</div>
+<div class="flex items-center space-x-3">
+<div class="w-8 h-8 flex items-center justify-center cursor-pointer">
+<i class="ri-search-line text-gray-600"></i>
+</div>
+<div class="w-8 h-8 flex items-center justify-center cursor-pointer">
+<i class="ri-shopping-cart-line text-gray-600"></i>
+</div>
+</div>
+</nav>
+<!-- Main Content -->
+<main class="pt-16 pb-20 px-4 bg-gray-50 min-h-screen">
+<h1 class="text-xl font-semibold mb-4">Mon Compte</h1>
+<!-- Profile Section -->
+<div class="bg-white rounded-lg p-4 shadow-sm mb-4">
+<div class="flex items-center">
+<div class="w-16 h-16 bg-gray-100 rounded-full overflow-hidden mr-3 flex-shrink-0">
+<img src="https://readdy.ai/api/search-image?query=professional%2520portrait%2520photo%2520of%2520a%2520young%2520african%2520man%2520with%2520a%2520friendly%2520smile%252C%2520clean%2520background%252C%2520high%2520quality%252C%2520professional%2520lighting%252C%2520detailed%2520facial%2520features&width=64&height=64&seq=1&orientation=squarish" alt="Photo de profil" class="w-full h-full object-cover">
+</div>
+<div class="flex-1">
+<h2 class="text-base font-semibold">Amadou Diallo</h2>
+<p class="text-sm text-gray-500">amadou.diallo@gmail.com</p>
+</div>
+<button class="px-3 py-1.5 text-xs bg-gray-100 text-gray-700 rounded-button cursor-pointer !rounded-button">
+Modifier
+</button>
+</div>
+</div>
+<!-- Menu Sections -->
+<div class="space-y-3">
+<!-- Orders Section -->
+<div class="bg-white rounded-lg shadow-sm overflow-hidden">
+<div class="p-4 cursor-pointer" id="ordersToggle">
+<div class="flex items-center justify-between">
+<div class="flex items-center">
+<div class="w-8 h-8 flex items-center justify-center mr-3 text-primary">
+<i class="ri-shopping-bag-line"></i>
+</div>
+<h2 class="text-base font-medium">Mes commandes</h2>
+</div>
+<div class="w-6 h-6 flex items-center justify-center" id="ordersArrow">
+<i class="ri-arrow-down-s-line text-gray-400"></i>
+</div>
+</div>
+</div>
+<div class="px-4 pb-4 hidden" id="ordersContent">
+<div class="border-t border-gray-100 pt-3">
+<div class="mb-3">
+<div class="flex justify-between items-center mb-1">
+<p class="text-sm font-medium">#AF2505172025</p>
+<p class="text-xs text-gray-500">17/05/2025</p>
+</div>
+<div class="flex justify-between items-center">
+<p class="text-xs text-gray-500">2 articles</p>
+<p class="text-sm font-medium text-primary">49,98 €</p>
+</div>
+<div class="mt-1">
+<span class="inline-block px-2 py-0.5 bg-green-100 text-green-700 text-xs rounded-full">Livré</span>
+</div>
+</div>
+<div class="mb-3">
+<div class="flex justify-between items-center mb-1">
+<p class="text-sm font-medium">#AF2404292025</p>
+<p class="text-xs text-gray-500">29/04/2025</p>
+</div>
+<div class="flex justify-between items-center">
+<p class="text-xs text-gray-500">1 article</p>
+<p class="text-sm font-medium text-primary">24,99 €</p>
+</div>
+<div class="mt-1">
+<span class="inline-block px-2 py-0.5 bg-blue-100 text-blue-700 text-xs rounded-full">En cours de livraison</span>
+</div>
+</div>
+<a href="#" class="text-xs text-primary block text-center mt-3 cursor-pointer">
+Voir toutes mes commandes
+</a>
+</div>
+</div>
+</div>
+<!-- Addresses Section -->
+<div class="bg-white rounded-lg shadow-sm overflow-hidden">
+<div class="p-4 cursor-pointer" id="addressesToggle">
+<div class="flex items-center justify-between">
+<div class="flex items-center">
+<div class="w-8 h-8 flex items-center justify-center mr-3 text-primary">
+<i class="ri-map-pin-line"></i>
+</div>
+<h2 class="text-base font-medium">Adresses de livraison</h2>
+</div>
+<div class="w-6 h-6 flex items-center justify-center" id="addressesArrow">
+<i class="ri-arrow-down-s-line text-gray-400"></i>
+</div>
+</div>
+</div>
+<div class="px-4 pb-4 hidden" id="addressesContent">
+<div class="border-t border-gray-100 pt-3">
+<div class="mb-3 p-3 border border-gray-200 rounded-lg">
+<div class="flex justify-between items-start mb-1">
+<p class="text-sm font-medium">Domicile</p>
+<span class="inline-block px-2 py-0.5 bg-primary bg-opacity-10 text-primary text-xs rounded-full">Par défaut</span>
+</div>
+<p class="text-xs text-gray-600">Amadou Diallo</p>
+<p class="text-xs text-gray-600">15 Rue des Fleurs</p>
+<p class="text-xs text-gray-600">75001 Paris, France</p>
+<p class="text-xs text-gray-600">+33 6 12 34 56 78</p>
+<div class="flex space-x-2 mt-2">
+<button class="px-2 py-1 text-xs border border-gray-300 rounded-button cursor-pointer !rounded-button">
+Modifier
+</button>
+<button class="px-2 py-1 text-xs border border-gray-300 text-gray-500 rounded-button cursor-pointer !rounded-button">
+Supprimer
+</button>
+</div>
+</div>
+<div class="mb-3 p-3 border border-gray-200 rounded-lg">
+<div class="flex justify-between items-start mb-1">
+<p class="text-sm font-medium">Bureau</p>
+</div>
+<p class="text-xs text-gray-600">Amadou Diallo</p>
+<p class="text-xs text-gray-600">42 Avenue des Champs-Élysées</p>
+<p class="text-xs text-gray-600">75008 Paris, France</p>
+<p class="text-xs text-gray-600">+33 1 23 45 67 89</p>
+<div class="flex space-x-2 mt-2">
+<button class="px-2 py-1 text-xs border border-gray-300 rounded-button cursor-pointer !rounded-button">
+Modifier
+</button>
+<button class="px-2 py-1 text-xs border border-gray-300 text-gray-500 rounded-button cursor-pointer !rounded-button">
+Supprimer
+</button>
+</div>
+</div>
+<button class="w-full py-2 mt-2 border border-primary text-primary rounded-button text-sm cursor-pointer !rounded-button flex items-center justify-center">
+<i class="ri-add-line mr-1"></i> Ajouter une adresse
+</button>
+</div>
+</div>
+</div>
+<!-- Payment Methods Section -->
+<div class="bg-white rounded-lg shadow-sm overflow-hidden">
+<div class="p-4 cursor-pointer" id="paymentToggle">
+<div class="flex items-center justify-between">
+<div class="flex items-center">
+<div class="w-8 h-8 flex items-center justify-center mr-3 text-primary">
+<i class="ri-bank-card-line"></i>
+</div>
+<h2 class="text-base font-medium">Moyens de paiement</h2>
+</div>
+<div class="w-6 h-6 flex items-center justify-center" id="paymentArrow">
+<i class="ri-arrow-down-s-line text-gray-400"></i>
+</div>
+</div>
+</div>
+<div class="px-4 pb-4 hidden" id="paymentContent">
+<div class="border-t border-gray-100 pt-3">
+<div class="mb-3 p-3 border border-gray-200 rounded-lg">
+<div class="flex items-center justify-between">
+<div class="flex items-center">
+<div class="w-8 h-8 flex items-center justify-center mr-3 bg-blue-100 rounded-md">
+<i class="ri-visa-fill text-blue-700"></i>
+</div>
+<div>
+<p class="text-sm font-medium">Visa se terminant par 4567</p>
+<p class="text-xs text-gray-500">Expire le 03/28</p>
+</div>
+</div>
+<div class="w-6 h-6 flex items-center justify-center">
+<i class="ri-more-2-fill text-gray-400 cursor-pointer"></i>
+</div>
+</div>
+</div>
+<div class="mb-3 p-3 border border-gray-200 rounded-lg">
+<div class="flex items-center justify-between">
+<div class="flex items-center">
+<div class="w-8 h-8 flex items-center justify-center mr-3 bg-red-100 rounded-md">
+<i class="ri-mastercard-fill text-red-700"></i>
+</div>
+<div>
+<p class="text-sm font-medium">Mastercard se terminant par 8901</p>
+<p class="text-xs text-gray-500">Expire le 11/26</p>
+</div>
+</div>
+<div class="w-6 h-6 flex items-center justify-center">
+<i class="ri-more-2-fill text-gray-400 cursor-pointer"></i>
+</div>
+</div>
+</div>
+<button class="w-full py-2 mt-2 border border-primary text-primary rounded-button text-sm cursor-pointer !rounded-button flex items-center justify-center">
+<i class="ri-add-line mr-1"></i> Ajouter un moyen de paiement
+</button>
+</div>
+</div>
+</div>
+<!-- Account Settings Section -->
+<div class="bg-white rounded-lg shadow-sm overflow-hidden">
+<div class="p-4 cursor-pointer" id="settingsToggle">
+<div class="flex items-center justify-between">
+<div class="flex items-center">
+<div class="w-8 h-8 flex items-center justify-center mr-3 text-primary">
+<i class="ri-settings-line"></i>
+</div>
+<h2 class="text-base font-medium">Paramètres du compte</h2>
+</div>
+<div class="w-6 h-6 flex items-center justify-center" id="settingsArrow">
+<i class="ri-arrow-down-s-line text-gray-400"></i>
+</div>
+</div>
+</div>
+<div class="px-4 pb-4 hidden" id="settingsContent">
+<div class="border-t border-gray-100 pt-3">
+<div class="space-y-3">
+<div class="flex justify-between items-center">
+<p class="text-sm">Langue</p>
+<div class="flex items-center">
+<span class="text-sm text-gray-600 mr-2">Français</span>
+<i class="ri-arrow-right-s-line text-gray-400"></i>
+</div>
+</div>
+<div class="flex justify-between items-center">
+<p class="text-sm">Devise</p>
+<div class="flex items-center">
+<span class="text-sm text-gray-600 mr-2">EUR (€)</span>
+<i class="ri-arrow-right-s-line text-gray-400"></i>
+</div>
+</div>
+<div class="flex justify-between items-center">
+<p class="text-sm">Notifications</p>
+<div class="relative inline-block w-10 align-middle select-none">
+<input type="checkbox" name="notifications" id="notifications" class="opacity-0 absolute block w-6 h-6 cursor-pointer" checked>
+<label for="notifications" class="block overflow-hidden h-6 rounded-full bg-gray-300 cursor-pointer"></label>
+<span class="absolute block w-4 h-4 rounded-full bg-white shadow inset-y-1 left-1 transition-transform duration-300 transform translate-x-0" id="notificationsToggle"></span>
+</div>
+</div>
+<div class="flex justify-between items-center">
+<p class="text-sm">Mode sombre</p>
+<div class="relative inline-block w-10 align-middle select-none">
+<input type="checkbox" name="darkMode" id="darkMode" class="opacity-0 absolute block w-6 h-6 cursor-pointer">
+<label for="darkMode" class="block overflow-hidden h-6 rounded-full bg-gray-300 cursor-pointer"></label>
+<span class="absolute block w-4 h-4 rounded-full bg-white shadow inset-y-1 left-1 transition-transform duration-300 transform translate-x-0" id="darkModeToggle"></span>
+</div>
+</div>
+<div class="pt-2">
+<a href="#" class="text-sm text-primary cursor-pointer">Modifier le mot de passe</a>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Communication Preferences Section -->
+<div class="bg-white rounded-lg shadow-sm overflow-hidden">
+<div class="p-4 cursor-pointer" id="communicationToggle">
+<div class="flex items-center justify-between">
+<div class="flex items-center">
+<div class="w-8 h-8 flex items-center justify-center mr-3 text-primary">
+<i class="ri-mail-line"></i>
+</div>
+<h2 class="text-base font-medium">Préférences de communication</h2>
+</div>
+<div class="w-6 h-6 flex items-center justify-center" id="communicationArrow">
+<i class="ri-arrow-down-s-line text-gray-400"></i>
+</div>
+</div>
+</div>
+<div class="px-4 pb-4 hidden" id="communicationContent">
+<div class="border-t border-gray-100 pt-3">
+<div class="space-y-3">
+<div class="flex justify-between items-center">
+<div>
+<p class="text-sm">Emails promotionnels</p>
+<p class="text-xs text-gray-500">Recevez nos offres spéciales</p>
+</div>
+<div class="relative inline-block w-10 align-middle select-none">
+<input type="checkbox" name="promoEmails" id="promoEmails" class="opacity-0 absolute block w-6 h-6 cursor-pointer" checked>
+<label for="promoEmails" class="block overflow-hidden h-6 rounded-full bg-gray-300 cursor-pointer"></label>
+<span class="absolute block w-4 h-4 rounded-full bg-white shadow inset-y-1 left-1 transition-transform duration-300 transform translate-x-0" id="promoEmailsToggle"></span>
+</div>
+</div>
+<div class="flex justify-between items-center">
+<div>
+<p class="text-sm">Notifications de commande</p>
+<p class="text-xs text-gray-500">Mises à jour sur vos commandes</p>
+</div>
+<div class="relative inline-block w-10 align-middle select-none">
+<input type="checkbox" name="orderNotifs" id="orderNotifs" class="opacity-0 absolute block w-6 h-6 cursor-pointer" checked>
+<label for="orderNotifs" class="block overflow-hidden h-6 rounded-full bg-gray-300 cursor-pointer"></label>
+<span class="absolute block w-4 h-4 rounded-full bg-white shadow inset-y-1 left-1 transition-transform duration-300 transform translate-x-0" id="orderNotifsToggle"></span>
+</div>
+</div>
+<div class="flex justify-between items-center">
+<div>
+<p class="text-sm">Newsletter</p>
+<p class="text-xs text-gray-500">Actualités et nouveautés</p>
+</div>
+<div class="relative inline-block w-10 align-middle select-none">
+<input type="checkbox" name="newsletter" id="newsletter" class="opacity-0 absolute block w-6 h-6 cursor-pointer">
+<label for="newsletter" class="block overflow-hidden h-6 rounded-full bg-gray-300 cursor-pointer"></label>
+<span class="absolute block w-4 h-4 rounded-full bg-white shadow inset-y-1 left-1 transition-transform duration-300 transform translate-x-0" id="newsletterToggle"></span>
+</div>
+</div>
+<div class="flex justify-between items-center">
+<div>
+<p class="text-sm">SMS</p>
+<p class="text-xs text-gray-500">Alertes et promotions par SMS</p>
+</div>
+<div class="relative inline-block w-10 align-middle select-none">
+<input type="checkbox" name="smsAlerts" id="smsAlerts" class="opacity-0 absolute block w-6 h-6 cursor-pointer">
+<label for="smsAlerts" class="block overflow-hidden h-6 rounded-full bg-gray-300 cursor-pointer"></label>
+<span class="absolute block w-4 h-4 rounded-full bg-white shadow inset-y-1 left-1 transition-transform duration-300 transform translate-x-0" id="smsAlertsToggle"></span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Help & Support Section -->
+<div class="bg-white rounded-lg shadow-sm overflow-hidden">
+<div class="p-4">
+<div class="flex items-center justify-between">
+<div class="flex items-center">
+<div class="w-8 h-8 flex items-center justify-center mr-3 text-primary">
+<i class="ri-question-line"></i>
+</div>
+<h2 class="text-base font-medium">Aide et Support</h2>
+</div>
+<div class="w-6 h-6 flex items-center justify-center">
+<i class="ri-arrow-right-s-line text-gray-400"></i>
+</div>
+</div>
+</div>
+</div>
+<!-- Original Page Link Section -->
+<div class="bg-white rounded-lg shadow-sm overflow-hidden">
+<a href="https://readdy.ai/home/2f3c8e55-ee0b-4f26-8c37-97c30ad562b4/4ed61d9b-873b-486f-88df-5fbb52b09e14" data-readdy="true" class="p-4 block">
+<div class="flex items-center justify-between">
+<div class="flex items-center">
+<div class="w-8 h-8 flex items-center justify-center mr-3 text-primary">
+<i class="ri-arrow-go-back-line"></i>
+</div>
+<h2 class="text-base font-medium">Retour à la page d'origine</h2>
+</div>
+<div class="w-6 h-6 flex items-center justify-center">
+<i class="ri-arrow-right-s-line text-gray-400"></i>
+</div>
+</div>
+</a>
+</div>
+<!-- Logout Button -->
+<button class="w-full py-3 bg-white border border-red-500 text-red-500 rounded-button text-sm font-medium cursor-pointer !rounded-button mt-4">
+Se déconnecter
+</button>
+</div>
+</main>
+<!-- Tab Bar -->
+<div class="fixed bottom-0 w-full bg-white border-t border-gray-200 px-2 py-1 flex justify-between z-40">
+<a href="#" class="flex flex-col items-center justify-center w-1/5 py-1 cursor-pointer">
+<div class="w-6 h-6 flex items-center justify-center">
+<i class="ri-home-line text-gray-500"></i>
+</div>
+<span class="text-xs text-gray-500">Accueil</span>
+</a>
+<a href="https://readdy.ai/home/2f3c8e55-ee0b-4f26-8c37-97c30ad562b4/5a2d9ba1-b613-4058-b5d7-aa2d43ba14ff" data-readdy="true" class="flex flex-col items-center justify-center w-1/5 py-1 cursor-pointer">
+<div class="w-6 h-6 flex items-center justify-center">
+<i class="ri-t-shirt-line text-gray-500"></i>
+</div>
+<span class="text-xs text-gray-500">Produits</span>
+</a>
+<a href="https://readdy.ai/home/2f3c8e55-ee0b-4f26-8c37-97c30ad562b4/facb4230-e79c-4a35-9353-ce4e265162fe" data-readdy="true" class="flex flex-col items-center justify-center w-1/5 py-1 cursor-pointer">
+<div class="w-6 h-6 flex items-center justify-center">
+<i class="ri-palette-line text-gray-500"></i>
+</div>
+<span class="text-xs text-gray-500">Design</span>
+</a>
+<a href="#" class="flex flex-col items-center justify-center w-1/5 py-1 cursor-pointer">
+<div class="w-6 h-6 flex items-center justify-center">
+<i class="ri-shopping-cart-line text-gray-500"></i>
+</div>
+<span class="text-xs text-gray-500">Panier</span>
+</a>
+<a href="#" class="flex flex-col items-center justify-center w-1/5 py-1 cursor-pointer">
+<div class="w-6 h-6 flex items-center justify-center">
+<i class="ri-user-fill text-primary"></i>
+</div>
+<span class="text-xs text-primary">Compte</span>
+</a>
+</div>
+<!-- Logout Confirmation Modal -->
+<div id="logoutModal" class="fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center hidden">
+<div class="bg-white rounded-lg w-11/12 max-w-md p-4">
+<h3 class="text-lg font-medium mb-3">Se déconnecter</h3>
+<p class="text-sm text-gray-600 mb-4">Êtes-vous sûr de vouloir vous déconnecter de votre compte ?</p>
+<div class="flex space-x-3">
+<button class="w-1/2 py-2 bg-white border border-gray-300 text-gray-700 rounded-button text-sm cursor-pointer !rounded-button" id="cancelLogout">
+Annuler
+</button>
+<button class="w-1/2 py-2 bg-red-500 text-white rounded-button text-sm cursor-pointer !rounded-button" id="confirmLogout">
+Se déconnecter
+</button>
+</div>
+</div>
+</div>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+// Toggle sections
+const toggleSections = [
+{ toggle: 'ordersToggle', content: 'ordersContent', arrow: 'ordersArrow' },
+{ toggle: 'addressesToggle', content: 'addressesContent', arrow: 'addressesArrow' },
+{ toggle: 'paymentToggle', content: 'paymentContent', arrow: 'paymentArrow' },
+{ toggle: 'settingsToggle', content: 'settingsContent', arrow: 'settingsArrow' },
+{ toggle: 'communicationToggle', content: 'communicationContent', arrow: 'communicationArrow' }
+];
+toggleSections.forEach(section => {
+const toggleElement = document.getElementById(section.toggle);
+const contentElement = document.getElementById(section.content);
+const arrowElement = document.getElementById(section.arrow);
+toggleElement.addEventListener('click', function() {
+contentElement.classList.toggle('hidden');
+if (contentElement.classList.contains('hidden')) {
+arrowElement.innerHTML = '<i class="ri-arrow-down-s-line text-gray-400"></i>';
+} else {
+arrowElement.innerHTML = '<i class="ri-arrow-up-s-line text-gray-400"></i>';
+}
+});
+});
+// Toggle switches functionality
+const toggleSwitches = [
+{ checkbox: 'notifications', toggle: 'notificationsToggle' },
+{ checkbox: 'darkMode', toggle: 'darkModeToggle' },
+{ checkbox: 'promoEmails', toggle: 'promoEmailsToggle' },
+{ checkbox: 'orderNotifs', toggle: 'orderNotifsToggle' },
+{ checkbox: 'newsletter', toggle: 'newsletterToggle' },
+{ checkbox: 'smsAlerts', toggle: 'smsAlertsToggle' }
+];
+toggleSwitches.forEach(switchItem => {
+const checkbox = document.getElementById(switchItem.checkbox);
+const toggle = document.getElementById(switchItem.toggle);
+const label = checkbox.nextElementSibling;
+// Initialize toggle state
+if (checkbox.checked) {
+toggle.classList.add('translate-x-4');
+label.classList.add('bg-primary');
+label.classList.remove('bg-gray-300');
+}
+checkbox.addEventListener('change', function() {
+if (this.checked) {
+toggle.classList.add('translate-x-4');
+label.classList.add('bg-primary');
+label.classList.remove('bg-gray-300');
+} else {
+toggle.classList.remove('translate-x-4');
+label.classList.remove('bg-primary');
+label.classList.add('bg-gray-300');
+}
+});
+});
+// Logout functionality
+const logoutBtn = document.querySelector('.text-red-500');
+const logoutModal = document.getElementById('logoutModal');
+const cancelLogoutBtn = document.getElementById('cancelLogout');
+const confirmLogoutBtn = document.getElementById('confirmLogout');
+logoutBtn.addEventListener('click', function() {
+logoutModal.classList.remove('hidden');
+});
+cancelLogoutBtn.addEventListener('click', function() {
+logoutModal.classList.add('hidden');
+});
+confirmLogoutBtn.addEventListener('click', function() {
+// In a real app, this would handle the logout process
+window.location.href = "https://readdy.ai/home/2f3c8e55-ee0b-4f26-8c37-97c30ad562b4/4ed61d9b-873b-486f-88df-5fbb52b09e14";
+});
+// Close modal when clicking outside
+window.addEventListener('click', function(event) {
+if (event.target === logoutModal) {
+logoutModal.classList.add('hidden');
+}
+});
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Connexion</title>
+<script src="https://cdn.tailwindcss.com/3.4.16"></script>
+<script>tailwind.config={theme:{extend:{colors:{primary:'#FF6B00',secondary:'#FFA366'},borderRadius:{'none':'0px','sm':'4px',DEFAULT:'8px','md':'12px','lg':'16px','xl':'20px','2xl':'24px','3xl':'32px','full':'9999px','button':'8px'}}}}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.6.0/remixicon.min.css">
+<style>
+:where([class^="ri-"])::before { content: "\f3c2"; }
+body {
+font-family: 'Inter', sans-serif;
+background-color: #f9fafb;
+}
+.toggle-password:focus {
+outline: none;
+}
+</style>
+</head>
+<body class="bg-white min-h-screen flex flex-col">
+<div class="w-full max-w-[375px] mx-auto min-h-screen flex flex-col">
+<!-- Header -->
+<header class="pt-12 pb-8 px-6 text-center">
+<h1 class="text-3xl font-['Pacifico'] text-primary mb-2">AfriPrint</h1>
+<p class="text-gray-600 text-sm">Exprime ta créativité, on l'imprime</p>
+<h2 class="text-xl font-medium text-gray-800 mt-4">Connectez-vous</h2>
+</header>
+<main class="flex-1 px-6 pb-24">
+<form id="login-form" class="space-y-6">
+<div>
+<label for="email" class="block text-sm font-medium text-gray-700 mb-1">Adresse e-mail</label>
+<div class="relative">
+<div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+<div class="w-5 h-5 flex items-center justify-center text-gray-400">
+<i class="ri-mail-line"></i>
+</div>
+</div>
+<input type="email" id="email" name="email" autocomplete="email" required
+class="block w-full pl-10 pr-3 py-3 border border-gray-300 rounded-button text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary text-sm"
+placeholder="exemple@email.com">
+</div>
+</div>
+<div>
+<label for="password" class="block text-sm font-medium text-gray-700 mb-1">Mot de passe</label>
+<div class="relative">
+<div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+<div class="w-5 h-5 flex items-center justify-center text-gray-400">
+<i class="ri-lock-line"></i>
+</div>
+</div>
+<input type="password" id="password" name="password" autocomplete="current-password" required
+class="block w-full pl-10 pr-10 py-3 border border-gray-300 rounded-button text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary text-sm"
+placeholder="••••••••">
+<div class="absolute inset-y-0 right-0 pr-3 flex items-center">
+<button type="button" class="toggle-password w-5 h-5 flex items-center justify-center text-gray-400 cursor-pointer">
+<i class="ri-eye-line"></i>
+</button>
+</div>
+</div>
+</div>
+<div class="flex items-center justify-between">
+<div class="flex items-center">
+<input id="remember-me" name="remember-me" type="checkbox" class="h-4 w-4 text-primary focus:ring-primary border-gray-300 rounded">
+<label for="remember-me" class="ml-2 block text-sm text-gray-700">
+Se souvenir de moi
+</label>
+</div>
+<div>
+<a href="#" class="text-sm font-medium text-primary hover:text-primary/80">
+Mot de passe oublié ?
+</a>
+</div>
+</div>
+<div>
+<button type="submit" class="w-full flex justify-center py-3 px-4 border border-transparent rounded-button shadow-sm text-sm font-medium text-white bg-primary hover:bg-primary/90 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary !rounded-button cursor-pointer">
+Se connecter
+</button>
+</div>
+<div class="text-center">
+<p class="text-sm text-gray-600">
+Vous n'avez pas de compte ?
+<a href="https://readdy.ai/home/2f3c8e55-ee0b-4f26-8c37-97c30ad562b4/3ec75577-7b50-42ee-aa62-5a154393f13c" data-readdy="true" class="font-medium text-primary hover:text-primary/80">
+S'inscrire
+</a>
+</p>
+</div>
+<!-- Social Login Options -->
+<div class="mt-8">
+<div class="relative">
+<div class="absolute inset-0 flex items-center">
+<div class="w-full border-t border-gray-300"></div>
+</div>
+<div class="relative flex justify-center text-sm">
+<span class="px-2 bg-white text-gray-500">Ou continuer avec</span>
+</div>
+</div>
+<div class="mt-6 grid grid-cols-3 gap-3">
+<div>
+<a href="#" class="w-full inline-flex justify-center py-2 px-4 border border-gray-300 rounded-button shadow-sm bg-white text-sm font-medium text-gray-500 hover:bg-gray-50 cursor-pointer">
+<div class="w-5 h-5 flex items-center justify-center">
+<i class="ri-google-fill text-[#EA4335]"></i>
+</div>
+</a>
+</div>
+<div>
+<a href="#" class="w-full inline-flex justify-center py-2 px-4 border border-gray-300 rounded-button shadow-sm bg-white text-sm font-medium text-gray-500 hover:bg-gray-50 cursor-pointer">
+<div class="w-5 h-5 flex items-center justify-center">
+<i class="ri-facebook-fill text-[#1877F2]"></i>
+</div>
+</a>
+</div>
+<div>
+<a href="#" class="w-full inline-flex justify-center py-2 px-4 border border-gray-300 rounded-button shadow-sm bg-white text-sm font-medium text-gray-500 hover:bg-gray-50 cursor-pointer">
+<div class="w-5 h-5 flex items-center justify-center">
+<i class="ri-apple-fill"></i>
+</div>
+</a>
+</div>
+</div>
+</div>
+</form>
+</main>
+<!-- Footer -->
+<footer class="py-4 px-6 bg-white border-t border-gray-200 fixed bottom-0 w-full max-w-[375px]">
+<div class="flex flex-col items-center space-y-2">
+<div class="flex space-x-4 text-xs text-gray-500">
+<a href="#" class="hover:text-gray-700">Conditions d'utilisation</a>
+<a href="#" class="hover:text-gray-700">Politique de confidentialité</a>
+</div>
+<div class="text-xs text-gray-400">
+© 2025 AfriPrint. Tous droits réservés.
+</div>
+</div>
+</footer>
+</div>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+// Toggle password visibility
+const togglePassword = document.querySelector('.toggle-password');
+const passwordInput = document.querySelector('#password');
+togglePassword.addEventListener('click', function() {
+const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+passwordInput.setAttribute('type', type);
+// Toggle icon
+const icon = this.querySelector('i');
+if (type === 'password') {
+icon.classList.remove('ri-eye-off-line');
+icon.classList.add('ri-eye-line');
+} else {
+icon.classList.remove('ri-eye-line');
+icon.classList.add('ri-eye-off-line');
+}
+});
+});
+document.addEventListener('DOMContentLoaded', function() {
+// Form submission
+const loginForm = document.getElementById('login-form');
+loginForm.addEventListener('submit', function(e) {
+e.preventDefault();
+const email = document.getElementById('email').value;
+const password = document.getElementById('password').value;
+// Simple validation
+if (!email || !password) {
+showNotification('Veuillez remplir tous les champs', 'error');
+return;
+}
+// Simulate successful login
+showNotification('Connexion réussie!', 'success');
+// Simulate redirect
+setTimeout(() => {
+console.log('Redirection vers la page d\'accueil...');
+}, 1500);
+});
+// Notification function
+function showNotification(message, type) {
+// Remove any existing notification
+const existingNotification = document.querySelector('.notification');
+if (existingNotification) {
+existingNotification.remove();
+}
+// Create new notification
+const notification = document.createElement('div');
+notification.className = `notification fixed top-4 left-1/2 transform -translate-x-1/2 px-4 py-2 rounded-md text-white text-sm font-medium z-50 ${type === 'error' ? 'bg-red-500' : 'bg-green-500'}`;
+notification.textContent = message;
+document.body.appendChild(notification);
+// Remove notification after 3 seconds
+setTimeout(() => {
+notification.remove();
+}, 3000);
+}
+});
+</script>
+</body>
+</html>

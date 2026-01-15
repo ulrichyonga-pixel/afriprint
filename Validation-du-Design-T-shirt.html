@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Validation de votre T-shirt</title>
+<script src="https://cdn.tailwindcss.com/3.4.16"></script>
+<script>tailwind.config={theme:{extend:{colors:{primary:'#FF6B00',secondary:'#4ECDC4'},borderRadius:{'none':'0px','sm':'4px',DEFAULT:'8px','md':'12px','lg':'16px','xl':'20px','2xl':'24px','3xl':'32px','full':'9999px','button':'8px'}}}}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.6.0/remixicon.min.css">
+<style>
+:where([class^="ri-"])::before { content: "\f3c2"; }
+body {
+font-family: 'Montserrat', sans-serif;
+}
+input[type="radio"] {
+opacity: 0;
+position: absolute;
+}
+input[type="radio"] + label {
+cursor: pointer;
+position: relative;
+padding-left: 28px;
+display: inline-block;
+}
+input[type="radio"] + label:before {
+content: '';
+position: absolute;
+left: 0;
+top: 50%;
+transform: translateY(-50%);
+width: 18px;
+height: 18px;
+border: 2px solid #e5e7eb;
+border-radius: 50%;
+}
+input[type="radio"]:checked + label:before {
+border-color: #FF6B00;
+}
+input[type="radio"]:checked + label:after {
+content: '';
+position: absolute;
+left: 5px;
+top: 50%;
+transform: translateY(-50%);
+width: 8px;
+height: 8px;
+border-radius: 50%;
+background: #FF6B00;
+}
+.progress-step {
+position: relative;
+}
+.progress-step::after {
+content: "";
+position: absolute;
+top: 50%;
+left: 100%;
+width: 100%;
+height: 2px;
+background-color: #e5e7eb;
+transform: translateY(-50%);
+}
+.progress-step:last-child::after {
+display: none;
+}
+.progress-step.active .step-number {
+background-color: #FF8C00;
+color: white;
+}
+.progress-step.completed .step-number {
+background-color: #4ECDC4;
+color: white;
+}
+</style>
+</head>
+<body class="bg-gray-50">
+<!-- Nav Bar -->
+<nav class="fixed top-0 w-full bg-white shadow-md z-50 px-4 py-3 flex items-center justify-between">
+<div class="flex items-center">
+<a href="https://readdy.ai/home/2f3c8e55-ee0b-4f26-8c37-97c30ad562b4/7e5bb8f5-5c62-45da-b6c7-b19a208eb4d6" data-readdy="true" class="flex items-center">
+<i class="ri-arrow-left-s-line mr-2 text-gray-700"></i>
+<h1 class="text-xl font-['Pacifico'] text-primary">AfriPrint</h1>
+</a>
+</div>
+<div class="flex items-center space-x-3">
+<div class="w-8 h-8 flex items-center justify-center cursor-pointer">
+<i class="ri-search-line text-gray-600"></i>
+</div>
+<div class="w-8 h-8 flex items-center justify-center cursor-pointer">
+<i class="ri-shopping-cart-line text-gray-600"></i>
+</div>
+</div>
+</nav>
+<!-- Main Content -->
+<main class="pt-16 pb-20 px-4 bg-gray-50 min-h-screen">
+<!-- Progress Steps -->
+<div class="flex justify-between items-center mb-6 mt-2">
+<div class="progress-step completed flex flex-col items-center w-1/3">
+<div class="step-number w-6 h-6 rounded-full bg-secondary text-white flex items-center justify-center text-xs mb-1">1</div>
+<span class="text-xs">Modèle</span>
+</div>
+<div class="progress-step completed flex flex-col items-center w-1/3">
+<div class="step-number w-6 h-6 rounded-full bg-secondary text-white flex items-center justify-center text-xs mb-1">2</div>
+<span class="text-xs">Design</span>
+</div>
+<div class="progress-step active flex flex-col items-center w-1/3">
+<div class="step-number w-6 h-6 rounded-full bg-primary text-white flex items-center justify-center text-xs mb-1">3</div>
+<span class="text-xs">Validation</span>
+</div>
+</div>
+<h1 class="text-xl font-semibold mb-4">Récapitulatif de commande</h1>
+<!-- T-shirt Preview -->
+<div class="mb-6 bg-white rounded-lg p-4 shadow-sm">
+<h2 class="text-base font-medium mb-3">Aperçu final</h2>
+<div class="relative">
+<div class="flex justify-center mb-4">
+<img src="https://readdy.ai/api/search-image?query=white%2520t-shirt%2520mockup%2520with%2520smiley%2520face%2520logo%2520on%2520chest%252C%2520front%2520view%252C%2520professional%2520product%2520photography%252C%2520clean%2520background%252C%2520high%2520quality%252C%2520detailed%2520fabric%2520texture&width=250&height=300&seq=1&orientation=portrait" alt="T-shirt Preview" class="h-64 object-contain">
+</div>
+<div class="flex justify-center space-x-2">
+<button class="bg-gray-100 text-gray-700 p-2 rounded-full cursor-pointer">
+<i class="ri-arrow-left-s-line"></i>
+</button>
+<button class="bg-gray-100 text-gray-700 p-2 rounded-full cursor-pointer">
+<i class="ri-arrow-right-s-line"></i>
+</button>
+</div>
+<div class="absolute top-2 right-2 bg-white rounded-full p-2 shadow-md cursor-pointer">
+<i class="ri-fullscreen-line text-gray-600"></i>
+</div>
+</div>
+</div>
+<!-- Product Details -->
+<div class="mb-6 bg-white rounded-lg p-4 shadow-sm">
+<h2 class="text-base font-medium mb-3">Détails du produit</h2>
+<div class="space-y-4">
+<div class="flex justify-between items-center pb-3 border-b border-gray-100">
+<div>
+<p class="text-sm font-medium">T-shirt Premium</p>
+<p class="text-xs text-gray-500">100% coton bio</p>
+</div>
+<button class="text-xs text-primary cursor-pointer">
+Modifier
+</button>
+</div>
+<div class="flex justify-between items-center pb-3 border-b border-gray-100">
+<div>
+<p class="text-sm font-medium">Taille</p>
+<p class="text-xs text-gray-500">M - Medium</p>
+</div>
+<button class="text-xs text-primary cursor-pointer" id="openSizeModal">
+Modifier
+</button>
+</div>
+<div class="flex justify-between items-center pb-3 border-b border-gray-100">
+<div>
+<p class="text-sm font-medium">Couleur</p>
+<div class="flex items-center">
+<div class="w-4 h-4 bg-white border border-gray-300 rounded-full mr-2"></div>
+<p class="text-xs text-gray-500">Blanc</p>
+</div>
+</div>
+<button class="text-xs text-primary cursor-pointer" id="openColorModal">
+Modifier
+</button>
+</div>
+<div class="flex justify-between items-center pb-3 border-b border-gray-100">
+<div>
+<p class="text-sm font-medium">Quantité</p>
+<p class="text-xs text-gray-500">1 pièce</p>
+</div>
+<div class="flex items-center space-x-2">
+<button class="w-7 h-7 flex items-center justify-center bg-gray-100 rounded-full text-gray-600 cursor-pointer" id="decreaseQuantity">
+<i class="ri-subtract-line"></i>
+</button>
+<span class="text-sm font-medium" id="quantityValue">1</span>
+<button class="w-7 h-7 flex items-center justify-center bg-gray-100 rounded-full text-gray-600 cursor-pointer" id="increaseQuantity">
+<i class="ri-add-line"></i>
+</button>
+</div>
+</div>
+<div class="flex justify-between items-center">
+<div>
+<p class="text-sm font-medium">Prix unitaire</p>
+<p class="text-xs text-gray-500">TVA incluse</p>
+</div>
+<p class="text-sm font-medium">16 500 FCFA</p>
+</div>
+</div>
+</div>
+<!-- Design Elements -->
+<div class="mb-6 bg-white rounded-lg p-4 shadow-sm">
+<div class="flex justify-between items-center mb-3">
+<h2 class="text-base font-medium">Éléments du design</h2>
+<a href="https://readdy.ai/home/2f3c8e55-ee0b-4f26-8c37-97c30ad562b4/7e5bb8f5-5c62-45da-b6c7-b19a208eb4d6" data-readdy="true" class="text-xs text-primary cursor-pointer">
+Modifier le design
+</a>
+</div>
+<div class="space-y-3">
+<div class="flex items-center justify-between py-2 border-t border-gray-100">
+<div class="flex items-center">
+<div class="w-10 h-10 bg-white border border-gray-300 rounded-full mr-3 flex items-center justify-center overflow-hidden">
+<img src="https://readdy.ai/api/search-image?query=simple%2520smiley%2520face%2520logo%252C%2520minimalist%2520design%252C%2520transparent%2520background&width=40&height=40&seq=15&orientation=squarish" alt="Design thumbnail" class="w-6 h-6 object-contain">
+</div>
+<div>
+<p class="text-sm font-medium">Design principal</p>
+<p class="text-xs text-gray-500">Centré sur le devant</p>
+</div>
+</div>
+</div>
+<div class="flex items-center justify-between py-2 border-t border-gray-100">
+<div class="flex items-center">
+<div class="w-10 h-10 bg-white border border-gray-300 rounded-full mr-3 flex items-center justify-center overflow-hidden">
+<i class="ri-text text-gray-600"></i>
+</div>
+<div>
+<p class="text-sm font-medium">"Be Happy"</p>
+<p class="text-xs text-gray-500">Texte sous le logo</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Delivery Options -->
+<div class="mb-6 bg-white rounded-lg p-4 shadow-sm">
+<h2 class="text-base font-medium mb-3">Options de livraison</h2>
+<div class="space-y-3">
+<div class="relative border border-gray-200 rounded-lg p-3 cursor-pointer delivery-option selected">
+<input type="radio" name="delivery" id="standard" checked>
+<label for="standard" class="flex justify-between items-center w-full">
+<div>
+<p class="text-sm font-medium">Livraison standard</p>
+<p class="text-xs text-gray-500">Réception prévue: 25-27 mai</p>
+</div>
+<p class="text-sm font-medium">3 000 FCFA</p>
+</label>
+</div>
+<div class="relative border border-gray-200 rounded-lg p-3 cursor-pointer delivery-option">
+<input type="radio" name="delivery" id="express">
+<label for="express" class="flex justify-between items-center w-full">
+<div>
+<p class="text-sm font-medium">Livraison express</p>
+<p class="text-xs text-gray-500">Réception prévue: 20-22 mai</p>
+</div>
+<p class="text-sm font-medium">6 000 FCFA</p>
+</label>
+</div>
+</div>
+</div>
+<!-- Order Summary -->
+<div class="mb-6 bg-white rounded-lg p-4 shadow-sm">
+<h2 class="text-base font-medium mb-3">Récapitulatif</h2>
+<div class="space-y-3">
+<div class="flex justify-between items-center pb-2">
+<p class="text-sm text-gray-600">Sous-total (1 article)</p>
+<p class="text-sm font-medium">16 500 FCFA</p>
+</div>
+<div class="flex justify-between items-center pb-2">
+<p class="text-sm text-gray-600">Frais de livraison</p>
+<p class="text-sm font-medium">3 000 FCFA</p>
+</div>
+<div class="pt-2 border-t border-gray-200">
+<div class="flex items-center mb-3">
+<input type="text" placeholder="Code promo" class="flex-1 px-3 py-2 border border-gray-300 rounded-l-button text-sm focus:outline-none">
+<button class="px-4 py-2 bg-gray-200 text-gray-700 rounded-r-button text-sm cursor-pointer">
+Appliquer
+</button>
+</div>
+<div class="flex justify-between items-center">
+<p class="text-base font-semibold">Total</p>
+<p class="text-lg font-bold text-primary">19 500 FCFA</p>
+</div>
+<p class="text-xs text-gray-500 text-right">TVA incluse</p>
+</div>
+</div>
+</div>
+<!-- Action Buttons -->
+<div class="flex space-x-3">
+<a href="https://readdy.ai/home/2f3c8e55-ee0b-4f26-8c37-97c30ad562b4/7e5bb8f5-5c62-45da-b6c7-b19a208eb4d6" data-readdy="true" class="w-1/3 py-3 bg-white border border-gray-300 text-gray-700 rounded-button cursor-pointer flex items-center justify-center no-underline">
+<i class="ri-arrow-left-s-line mr-1"></i> Retour
+</a>
+<button class="w-2/3 py-3 bg-primary text-white rounded-button cursor-pointer flex items-center justify-center" id="addToCartBtn">
+Ajouter au panier <i class="ri-shopping-cart-line ml-1"></i>
+</button>
+</div>
+</main>
+<!-- Size Selection Modal -->
+<div id="sizeModal" class="fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center hidden">
+<div class="bg-white rounded-lg w-11/12 max-w-md p-4">
+<div class="flex justify-between items-center mb-4">
+<h3 class="text-lg font-medium">Choisir une taille</h3>
+<button class="text-gray-500 hover:text-gray-700 cursor-pointer" id="closeSizeModal">
+<i class="ri-close-line text-xl"></i>
+</button>
+</div>
+<div class="grid grid-cols-3 gap-2 mb-4">
+<button class="py-2 border border-gray-300 rounded-button text-sm cursor-pointer">XS</button>
+<button class="py-2 border border-gray-300 rounded-button text-sm cursor-pointer">S</button>
+<button class="py-2 bg-primary text-white rounded-button text-sm cursor-pointer">M</button>
+<button class="py-2 border border-gray-300 rounded-button text-sm cursor-pointer">L</button>
+<button class="py-2 border border-gray-300 rounded-button text-sm cursor-pointer">XL</button>
+<button class="py-2 border border-gray-300 rounded-button text-sm cursor-pointer">XXL</button>
+</div>
+<div class="border-t border-gray-200 pt-3">
+<button class="w-full py-2 bg-primary text-white rounded-button text-sm cursor-pointer" id="confirmSizeBtn">
+Confirmer
+</button>
+</div>
+</div>
+</div>
+<!-- Color Selection Modal -->
+<div id="colorModal" class="fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center hidden">
+<div class="bg-white rounded-lg w-11/12 max-w-md p-4">
+<div class="flex justify-between items-center mb-4">
+<h3 class="text-lg font-medium">Choisir une couleur</h3>
+<button class="text-gray-500 hover:text-gray-700 cursor-pointer" id="closeColorModal">
+<i class="ri-close-line text-xl"></i>
+</button>
+</div>
+<div class="grid grid-cols-4 gap-3 mb-4">
+<div class="flex flex-col items-center cursor-pointer color-option selected">
+<div class="w-12 h-12 bg-white border border-gray-300 rounded-full mb-1 flex items-center justify-center">
+<div class="w-3 h-3 bg-primary rounded-full"></div>
+</div>
+<span class="text-xs">Blanc</span>
+</div>
+<div class="flex flex-col items-center cursor-pointer color-option">
+<div class="w-12 h-12 bg-black rounded-full mb-1"></div>
+<span class="text-xs">Noir</span>
+</div>
+<div class="flex flex-col items-center cursor-pointer color-option">
+<div class="w-12 h-12 bg-gray-500 rounded-full mb-1"></div>
+<span class="text-xs">Gris</span>
+</div>
+<div class="flex flex-col items-center cursor-pointer color-option">
+<div class="w-12 h-12 bg-blue-500 rounded-full mb-1"></div>
+<span class="text-xs">Bleu</span>
+</div>
+<div class="flex flex-col items-center cursor-pointer color-option">
+<div class="w-12 h-12 bg-red-500 rounded-full mb-1"></div>
+<span class="text-xs">Rouge</span>
+</div>
+<div class="flex flex-col items-center cursor-pointer color-option">
+<div class="w-12 h-12 bg-green-500 rounded-full mb-1"></div>
+<span class="text-xs">Vert</span>
+</div>
+<div class="flex flex-col items-center cursor-pointer color-option">
+<div class="w-12 h-12 bg-yellow-500 rounded-full mb-1"></div>
+<span class="text-xs">Jaune</span>
+</div>
+<div class="flex flex-col items-center cursor-pointer color-option">
+<div class="w-12 h-12 bg-purple-500 rounded-full mb-1"></div>
+<span class="text-xs">Violet</span>
+</div>
+</div>
+<div class="border-t border-gray-200 pt-3">
+<button class="w-full py-2 bg-primary text-white rounded-button text-sm cursor-pointer" id="confirmColorBtn">
+Confirmer
+</button>
+</div>
+</div>
+</div>
+<!-- Add to Cart Confirmation Modal -->
+<div id="cartConfirmationModal" class="fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center hidden">
+<div class="bg-white rounded-lg w-11/12 max-w-md p-4">
+<div class="flex flex-col items-center mb-4">
+<div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mb-3">
+<i class="ri-check-line text-green-500 text-3xl"></i>
+</div>
+<h3 class="text-lg font-medium text-center">Produit ajouté au panier</h3>
+<p class="text-sm text-gray-500 text-center mt-1">Votre t-shirt personnalisé a été ajouté à votre panier</p>
+</div>
+<div class="flex flex-col space-y-2">
+<button class="w-full py-3 bg-primary text-white rounded-button text-sm cursor-pointer" id="goToCartBtn">
+Voir le panier
+</button>
+<button class="w-full py-3 bg-white border border-gray-300 text-gray-700 rounded-button text-sm cursor-pointer" id="continueShopping">
+Continuer mes achats
+</button>
+</div>
+</div>
+</div>
+<!-- Tab Bar -->
+<div class="fixed bottom-0 w-full bg-white border-t border-gray-200 px-2 py-1 flex justify-between z-40">
+<a href="#" class="flex flex-col items-center justify-center w-1/5 py-1 cursor-pointer">
+<div class="w-6 h-6 flex items-center justify-center">
+<i class="ri-home-line text-gray-500"></i>
+</div>
+<span class="text-xs text-gray-500">Accueil</span>
+</a>
+<a href="https://readdy.ai/home/2f3c8e55-ee0b-4f26-8c37-97c30ad562b4/7c7fcc8b-7a69-4c97-bfad-cd06dfb5955f" data-readdy="true" class="flex flex-col items-center justify-center w-1/5 py-1 cursor-pointer">
+<div class="w-6 h-6 flex items-center justify-center">
+<i class="ri-t-shirt-line text-gray-500"></i>
+</div>
+<span class="text-xs text-gray-500">Produits</span>
+</a>
+<a href="https://readdy.ai/home/2f3c8e55-ee0b-4f26-8c37-97c30ad562b4/7e5bb8f5-5c62-45da-b6c7-b19a208eb4d6" data-readdy="true" class="flex flex-col items-center justify-center w-1/5 py-1 cursor-pointer">
+<div class="w-6 h-6 flex items-center justify-center">
+<i class="ri-palette-line text-primary"></i>
+</div>
+<span class="text-xs text-primary">Design</span>
+</a>
+<a href="https://readdy.ai/home/2f3c8e55-ee0b-4f26-8c37-97c30ad562b4/4ed61d9b-873b-486f-88df-5fbb52b09e14" data-readdy="true" class="flex flex-col items-center justify-center w-1/5 py-1 cursor-pointer">
+<div class="w-6 h-6 flex items-center justify-center">
+<i class="ri-shopping-cart-line text-gray-500"></i>
+</div>
+<span class="text-xs text-gray-500">Panier</span>
+</a>
+<a href="#" class="flex flex-col items-center justify-center w-1/5 py-1 cursor-pointer">
+<div class="w-6 h-6 flex items-center justify-center">
+<i class="ri-user-line text-gray-500"></i>
+</div>
+<span class="text-xs text-gray-500">Compte</span>
+</a>
+</div>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+// Delivery options selection
+const deliveryOptions = document.querySelectorAll('.delivery-option');
+deliveryOptions.forEach(option => {
+option.addEventListener('click', function() {
+const radio = this.querySelector('input[type="radio"]');
+radio.checked = true;
+deliveryOptions.forEach(opt => {
+if (opt.querySelector('input[type="radio"]').checked) {
+opt.classList.add('border-primary');
+} else {
+opt.classList.remove('border-primary');
+}
+});
+// Update delivery cost and total
+const deliveryCost = this.querySelector('p.text-sm.font-medium').textContent;
+document.querySelector('.flex.justify-between.items-center.pb-2:nth-child(2) p.text-sm.font-medium').textContent = deliveryCost;
+// Calculate new total
+const subtotal = "24,99 €";
+const subtotalValue = parseFloat(subtotal.replace(',', '.').replace(' €', ''));
+const deliveryValue = parseFloat(deliveryCost.replace(' FCFA', '').replace(/\s/g, ''));
+const totalValue = (subtotalValue + deliveryValue).toFixed(2).replace('.', ',');
+document.querySelector('.text-lg.font-bold.text-primary').textContent = totalValue + ' FCFA';
+});
+});
+// Quantity adjustment
+const decreaseBtn = document.getElementById('decreaseQuantity');
+const increaseBtn = document.getElementById('increaseQuantity');
+const quantityValue = document.getElementById('quantityValue');
+decreaseBtn.addEventListener('click', function() {
+let quantity = parseInt(quantityValue.textContent);
+if (quantity > 1) {
+quantity--;
+quantityValue.textContent = quantity;
+updatePrices(quantity);
+}
+});
+increaseBtn.addEventListener('click', function() {
+let quantity = parseInt(quantityValue.textContent);
+quantity++;
+quantityValue.textContent = quantity;
+updatePrices(quantity);
+});
+function updatePrices(quantity) {
+const unitPrice = 16500;
+const subtotal = (unitPrice * quantity).toFixed(2).replace('.', ',');
+document.querySelector('.flex.justify-between.items-center.pb-2:nth-child(1) p.text-sm.font-medium').textContent = subtotal + ' FCFA';
+const deliveryCost = document.querySelector('.flex.justify-between.items-center.pb-2:nth-child(2) p.text-sm.font-medium').textContent;
+const deliveryValue = parseFloat(deliveryCost.replace(' FCFA', '').replace(/\s/g, ''));
+const totalValue = (unitPrice * quantity + deliveryValue).toFixed(2).replace('.', ',');
+document.querySelector('.text-lg.font-bold.text-primary').textContent = totalValue + ' FCFA';
+// Update the subtitle for quantity
+document.querySelector('.flex.justify-between.items-center.pb-2:nth-child(1) p.text-sm.text-gray-600').textContent = `Sous-total (${quantity} article${quantity > 1 ? 's' : ''})`;
+}
+// Size modal
+const openSizeModal = document.getElementById('openSizeModal');
+const sizeModal = document.getElementById('sizeModal');
+const closeSizeModal = document.getElementById('closeSizeModal');
+const confirmSizeBtn = document.getElementById('confirmSizeBtn');
+openSizeModal.addEventListener('click', function() {
+sizeModal.classList.remove('hidden');
+});
+closeSizeModal.addEventListener('click', function() {
+sizeModal.classList.add('hidden');
+});
+confirmSizeBtn.addEventListener('click', function() {
+sizeModal.classList.add('hidden');
+});
+const sizeButtons = sizeModal.querySelectorAll('button.py-2');
+sizeButtons.forEach(button => {
+button.addEventListener('click', function() {
+sizeButtons.forEach(btn => {
+btn.classList.remove('bg-primary', 'text-white');
+btn.classList.add('border', 'border-gray-300', 'text-gray-700');
+});
+this.classList.remove('border', 'border-gray-300', 'text-gray-700');
+this.classList.add('bg-primary', 'text-white');
+// Update the selected size text
+const selectedSize = this.textContent;
+document.querySelector('.flex.justify-between.items-center.pb-3.border-b.border-gray-100:nth-child(2) p.text-xs.text-gray-500').textContent = `${selectedSize} - ${getSizeFullName(selectedSize)}`;
+});
+});
+function getSizeFullName(size) {
+const sizeMap = {
+'XS': 'Extra Small',
+'S': 'Small',
+'M': 'Medium',
+'L': 'Large',
+'XL': 'Extra Large',
+'XXL': 'Double Extra Large'
+};
+return sizeMap[size] || size;
+}
+// Color modal
+const openColorModal = document.getElementById('openColorModal');
+const colorModal = document.getElementById('colorModal');
+const closeColorModal = document.getElementById('closeColorModal');
+const confirmColorBtn = document.getElementById('confirmColorBtn');
+openColorModal.addEventListener('click', function() {
+colorModal.classList.remove('hidden');
+});
+closeColorModal.addEventListener('click', function() {
+colorModal.classList.add('hidden');
+});
+confirmColorBtn.addEventListener('click', function() {
+colorModal.classList.add('hidden');
+});
+const colorOptions = colorModal.querySelectorAll('.color-option');
+colorOptions.forEach(option => {
+option.addEventListener('click', function() {
+colorOptions.forEach(opt => {
+opt.classList.remove('selected');
+opt.querySelector('.w-12.h-12').innerHTML = '';
+});
+this.classList.add('selected');
+const colorDiv = this.querySelector('.w-12.h-12');
+colorDiv.innerHTML = '<div class="w-3 h-3 bg-primary rounded-full"></div>';
+// Update the selected color text and indicator
+const colorName = this.querySelector('span').textContent;
+const colorBg = colorDiv.classList.contains('bg-white') ? 'bg-white' :
+colorDiv.classList.contains('bg-black') ? 'bg-black' :
+colorDiv.classList.contains('bg-gray-500') ? 'bg-gray-500' :
+colorDiv.classList.contains('bg-blue-500') ? 'bg-blue-500' :
+colorDiv.classList.contains('bg-red-500') ? 'bg-red-500' :
+colorDiv.classList.contains('bg-green-500') ? 'bg-green-500' :
+colorDiv.classList.contains('bg-yellow-500') ? 'bg-yellow-500' :
+colorDiv.classList.contains('bg-purple-500') ? 'bg-purple-500' : 'bg-white';
+const colorIndicator = document.querySelector('.flex.justify-between.items-center.pb-3.border-b.border-gray-100:nth-child(3) .w-4.h-4');
+colorIndicator.className = `w-4 h-4 ${colorBg} border border-gray-300 rounded-full mr-2`;
+document.querySelector('.flex.justify-between.items-center.pb-3.border-b.border-gray-100:nth-child(3) p.text-xs.text-gray-500').textContent = colorName;
+});
+});
+// Add to cart functionality
+const addToCartBtn = document.getElementById('addToCartBtn');
+const cartConfirmationModal = document.getElementById('cartConfirmationModal');
+const goToCartBtn = document.getElementById('goToCartBtn');
+const continueShopping = document.getElementById('continueShopping');
+addToCartBtn.addEventListener('click', function() {
+cartConfirmationModal.classList.remove('hidden');
+});
+goToCartBtn.addEventListener('click', function() {
+cartConfirmationModal.classList.add('hidden');
+// Redirect to cart page (in a real app)
+});
+continueShopping.addEventListener('click', function() {
+cartConfirmationModal.classList.add('hidden');
+});
+// Close modals when clicking outside
+window.addEventListener('click', function(event) {
+if (event.target === sizeModal) {
+sizeModal.classList.add('hidden');
+}
+if (event.target === colorModal) {
+colorModal.classList.add('hidden');
+}
+if (event.target === cartConfirmationModal) {
+cartConfirmationModal.classList.add('hidden');
+}
+});
+});
+</script>
+</body>
+</html>
